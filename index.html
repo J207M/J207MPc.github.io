@@ -371,3 +371,2776 @@
           </button>
         </div>
       </div>
+
+      <div class="pt-2 flex items-center justify-between gap-2 border-t border-slate-800">
+        <button type="button" onclick="resetModalDayToAuto()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition">
+          Volver a 12x36 auto
+        </button>
+        <button type="button" onclick="saveCalDayModal()" class="px-5 py-2.5 rounded-xl theme-accent-bg text-xs sm:text-sm font-extrabold transition shadow-lg">
+          Guardar Día
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- ========================================================= -->
+    <!-- PERIOD CONTROL BAR (DÍAS, MESES Y AÑOS)                   -->
+    <!-- ========================================================= -->
+    <section class="theme-card border rounded-2xl p-4 sm:p-5 shadow-lg relative">
+      <!-- Top-Right Help '?' Button -->
+      <button onclick="openHelp('periodo')" title="Ayuda sobre el filtro de fechas" class="absolute top-3.5 right-3.5 w-7 h-7 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold text-slate-200 hover:text-white flex items-center justify-center transition shadow">
+        ?
+      </button>
+
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pr-8">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider theme-accent-text">Control de Tiempo / Período</span>
+          <h2 class="text-sm sm:text-base font-bold text-white">Ver finanzas por Día, Mes o Año</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Mode Pills -->
+          <div class="inline-flex p-1 rounded-xl theme-input border border-slate-700">
+            <button type="button" id="periodBtn-ALL" onclick="setPeriodMode('ALL')" class="period-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold theme-accent-bg transition">
+              Todo
+            </button>
+            <button type="button" id="periodBtn-DAY" onclick="setPeriodMode('DAY')" class="period-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">
+              Por Día
+            </button>
+            <button type="button" id="periodBtn-MONTH" onclick="setPeriodMode('MONTH')" class="period-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">
+              Por Mes
+            </button>
+            <button type="button" id="periodBtn-YEAR" onclick="setPeriodMode('YEAR')" class="period-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">
+              Por Año
+            </button>
+          </div>
+
+          <!-- Dynamic Picker Controls -->
+          <div id="periodControl-DAY" class="hidden items-center gap-1.5">
+            <input type="date" id="periodDayInput" onchange="renderAll()" class="px-3 py-1.5 rounded-xl theme-input border border-slate-700 text-xs font-semibold text-white focus:outline-none" />
+            <button type="button" onclick="setQuickDay(0)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200">Hoy</button>
+            <button type="button" onclick="setQuickDay(-1)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200">Ayer</button>
+          </div>
+
+          <div id="periodControl-MONTH" class="hidden items-center gap-1.5">
+            <input type="month" id="periodMonthInput" onchange="renderAll()" class="px-3 py-1.5 rounded-xl theme-input border border-slate-700 text-xs font-semibold text-white focus:outline-none" />
+          </div>
+
+          <div id="periodControl-YEAR" class="hidden items-center gap-1.5">
+            <select id="periodYearSelect" onchange="renderAll()" class="px-3 py-1.5 rounded-xl theme-input border border-slate-700 text-xs font-semibold text-white focus:outline-none">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TOP 4 KPI CARDS (WITH '?' IN UPPER RIGHT CORNER OF EACH)  -->
+    <!-- ========================================================= -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- 1. Total Entradas -->
+      <div class="theme-card border rounded-2xl p-5 shadow-lg relative overflow-hidden">
+        <button onclick="openHelp('kpi_entradas')" title="¿Qué es Total Entradas?" class="absolute top-3 right-3 w-6 h-6 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold text-slate-200 hover:text-white flex items-center justify-center transition">
+          ?
+        </button>
+        <div class="flex items-center gap-2 mb-2 pr-7">
+          <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 11l5-5m0 0l5 5m-5-5v12" />
+            </svg>
+          </span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Entradas</span>
+        </div>
+        <div id="kpiEntradas" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 tracking-tight">R$ 0,00</div>
+        <p id="kpiEntradasSub" class="text-xs text-slate-400 mt-1.5">Base total de dinero que entra</p>
+      </div>
+
+      <!-- 2. Total Gastos / Salidas -->
+      <div class="theme-card border rounded-2xl p-5 shadow-lg relative overflow-hidden">
+        <button onclick="openHelp('kpi_gastos')" title="¿Qué es Total Gastos?" class="absolute top-3 right-3 w-6 h-6 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold text-slate-200 hover:text-white flex items-center justify-center transition">
+          ?
+        </button>
+        <div class="flex items-center gap-2 mb-2 pr-7">
+          <span class="w-7 h-7 rounded-lg bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 13l-5 5m0 0l-5-5m5 5V6" />
+            </svg>
+          </span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Gastos / Saídas</span>
+        </div>
+        <div id="kpiSalidas" class="text-2xl sm:text-3xl font-extrabold text-rose-400 tracking-tight">R$ 0,00</div>
+        <p class="text-xs text-slate-400 mt-1.5">Todo el dinero que sale</p>
+      </div>
+
+      <!-- 3. Saldo Disponible o Lo que sale de más (ROJO) -->
+      <div id="kpiSaldoCard" class="theme-card border rounded-2xl p-5 shadow-lg relative overflow-hidden transition-colors">
+        <button onclick="openHelp('kpi_saldo')" title="¿Qué es Saldo / Exceso?" class="absolute top-3 right-3 w-6 h-6 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold text-slate-200 hover:text-white flex items-center justify-center transition">
+          ?
+        </button>
+        <div class="flex items-center gap-2 mb-2 pr-7">
+          <span id="kpiSaldoIconWrap" class="w-7 h-7 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+            </svg>
+          </span>
+          <span id="kpiSaldoTitle" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Saldo Disponible</span>
+        </div>
+        <div id="kpiSaldo" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">R$ 0,00</div>
+        <p id="kpiSaldoSub" class="text-xs text-slate-400 mt-1.5">Entradas menos Gastos</p>
+      </div>
+
+      <!-- 4. Control de Exceso / % Disponible -->
+      <div id="kpiExcesoCard" class="theme-card border rounded-2xl p-5 shadow-lg relative overflow-hidden transition-colors">
+        <button onclick="openHelp('kpi_exceso')" title="¿Qué es Control de Exceso?" class="absolute top-3 right-3 w-6 h-6 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold text-slate-200 hover:text-white flex items-center justify-center transition">
+          ?
+        </button>
+        <div class="flex items-center gap-2 mb-2 pr-7">
+          <span id="kpiExcesoIcon" class="w-7 h-7 rounded-lg bg-violet-500/15 text-violet-400 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </span>
+          <span id="kpiExcesoLabel" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Estado de Gastos</span>
+        </div>
+        <div id="kpiPorcentaje" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 tracking-tight">0% Libre</div>
+        <div class="w-full bg-slate-800 rounded-full h-2 mt-2.5 overflow-hidden">
+          <div id="kpiProgressBar" class="bg-emerald-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- OVERSPENDING ALERT BANNER ('LO QUE SALE DE MÁS' EN ROJO)  -->
+    <!-- ========================================================= -->
+    <section id="overspendingBanner" class="hidden rounded-2xl bg-rose-950/90 border-2 border-rose-500 p-4 sm:p-5 shadow-xl shadow-rose-950/50 relative">
+      <button onclick="openHelp('alerta_rojo')" title="¿Por qué sale esta alerta roja?" class="absolute top-3.5 right-3.5 w-7 h-7 rounded-full bg-rose-900 hover:bg-rose-800 border border-rose-400/50 text-xs font-extrabold text-white flex items-center justify-center transition">
+        ?
+      </button>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pr-8">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-rose-500 text-white flex items-center justify-center shrink-0 shadow-lg">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </div>
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-rose-300">Alerta: ¡Está saliendo dinero de más!</div>
+            <p id="overspendingText" class="text-sm sm:text-base font-bold text-white mt-0.5">
+              Tus gastos superaron lo que entró en este período.
+            </p>
+          </div>
+        </div>
+        <div class="bg-rose-900/80 border border-rose-400/40 rounded-xl px-4 py-2.5 text-left sm:text-right shrink-0">
+          <div class="text-[11px] font-semibold uppercase text-rose-200">Lo que sale de más</div>
+          <div id="overspendingAmount" class="text-xl sm:text-2xl font-extrabold text-rose-300">- R$ 0,00</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: DASHBOARD & MOVEMENTS                             -->
+    <!-- ========================================================= -->
+    <div id="view-dashboard" class="space-y-6">
+
+      <!-- Form + Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left Column: Registrar Movimiento Form (5 cols) -->
+        <section class="lg:col-span-5 theme-card border rounded-2xl p-5 sm:p-6 shadow-lg h-fit relative">
+          <button onclick="openHelp('formulario')" title="¿Cómo registrar entradas o gastos?" class="absolute top-4 right-4 w-7 h-7 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold text-slate-200 hover:text-white flex items-center justify-center transition">
+            ?
+          </button>
+
+          <div class="flex items-center justify-between mb-4 pr-8">
+            <h2 id="formHeading" class="text-base font-bold text-white">Registrar Entrada o Gasto</h2>
+            <span id="editingBadge" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              Editando
+            </span>
+          </div>
+
+          <form id="movementForm" class="space-y-4">
+            <input type="hidden" id="editId" value="" />
+
+            <!-- Tipo Switcher -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1.5">¿El dinero entra o sale?</label>
+              <div class="grid grid-cols-2 gap-2 p-1 theme-input rounded-xl border border-slate-800">
+                <button type="button" id="btnTypeEntrada" onclick="setFormType('Entrada')" class="py-2.5 px-3 rounded-lg text-sm font-bold bg-emerald-500 text-navy-950 shadow transition flex items-center justify-center gap-1.5">
+                  <span>+ Entrada (Entra)</span>
+                </button>
+                <button type="button" id="btnTypeSalida" onclick="setFormType('Salida')" class="py-2.5 px-3 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition flex items-center justify-center gap-1.5">
+                  <span>- Gasto (Sale)</span>
+                </button>
+              </div>
+              <input type="hidden" id="movType" value="Entrada" />
+            </div>
+
+            <!-- Fecha & Monto -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="movDate" class="block text-xs font-semibold text-slate-400 mb-1.5">Fecha / Data</label>
+                <input type="date" id="movDate" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-sm text-white focus:outline-none focus:border-emerald-500 transition" />
+              </div>
+              <div>
+                <label for="movAmount" class="block text-xs font-semibold text-slate-400 mb-1.5">Valor (R$)</label>
+                <input type="number" id="movAmount" step="0.01" min="0.01" placeholder="Ej: 75.00" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-sm font-bold text-white focus:outline-none focus:border-emerald-500 transition" />
+              </div>
+            </div>
+
+            <!-- Categoría -->
+            <div>
+              <label for="movCategory" class="block text-xs font-semibold text-slate-400 mb-1.5">Categoría / Categoria</label>
+              <select id="movCategory" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-sm text-white focus:outline-none focus:border-emerald-500 transition">
+                <!-- Populated dynamically based on Entrada / Salida -->
+              </select>
+            </div>
+
+            <!-- Descripción -->
+            <div>
+              <label for="movDesc" class="block text-xs font-semibold text-slate-400 mb-1.5">Descripción / Detalle</label>
+              <input type="text" id="movDesc" placeholder="Ej: Folga jueves iFood + Uber bici" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-sm text-white focus:outline-none focus:border-emerald-500 transition" />
+            </div>
+
+            <!-- Submit & Cancel Edit -->
+            <div class="pt-1 flex gap-2">
+              <button type="submit" id="submitBtn" class="flex-1 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition">
+                Guardar Entrada
+              </button>
+              <button type="button" id="cancelEditBtn" onclick="resetFormState()" class="hidden py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition">
+                Cancelar
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right Column: Visual Charts & Income/Expense Breakdown (7 cols) -->
+        <section class="lg:col-span-7 space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Chart 1: Fuentes de Entrada -->
+            <div class="theme-card border rounded-2xl p-5 shadow-lg flex flex-col justify-between relative">
+              <button onclick="openHelp('grafico_entradas')" title="¿Qué muestra este gráfico?" class="absolute top-3.5 right-3.5 w-6 h-6 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold text-slate-200 hover:text-white flex items-center justify-center transition">
+                ?
+              </button>
+              <div class="pr-7">
+                <h3 class="text-sm font-bold text-white">Origen de tus Entradas</h3>
+                <p class="text-xs text-slate-400 mb-4">CLT vs Bono 12x36 vs iFood vs Uber</p>
+              </div>
+              <div class="relative h-52 w-full flex items-center justify-center">
+                <canvas id="incomeSourcesChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Chart 2: Entradas vs Gastos y Exceso -->
+            <div class="theme-card border rounded-2xl p-5 shadow-lg flex flex-col justify-between relative">
+              <button onclick="openHelp('grafico_balance')" title="¿Qué muestra Entradas vs Gastos?" class="absolute top-3.5 right-3.5 w-6 h-6 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold text-slate-200 hover:text-white flex items-center justify-center transition">
+                ?
+              </button>
+              <div class="pr-7">
+                <h3 class="text-sm font-bold text-white">Entradas vs Gastos (R$)</h3>
+                <p class="text-xs text-slate-400 mb-4">Si sale de más, aparece en rojo</p>
+              </div>
+              <div class="relative h-52 w-full flex items-center justify-center">
+                <canvas id="balanceBarChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary Pills by Income & Expense -->
+          <div class="theme-card border rounded-2xl p-5 shadow-lg relative">
+            <button onclick="openHelp('desglose')" title="¿Qué muestra este resumen?" class="absolute top-3.5 right-3.5 w-6 h-6 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold text-slate-200 hover:text-white flex items-center justify-center transition">
+              ?
+            </button>
+            <h3 class="text-sm font-bold text-white mb-3 pr-7">Resumen por Fuente y Gastos</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="incomeBreakdownGrid">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Movements History Table -->
+      <section class="theme-card border rounded-2xl shadow-lg overflow-hidden relative">
+        <button onclick="openHelp('historial')" title="¿Cómo usar el Historial?" class="absolute top-4 right-4 w-7 h-7 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold text-slate-200 hover:text-white flex items-center justify-center transition z-10">
+          ?
+        </button>
+
+        <div class="p-5 border-b border-slate-800 flex flex-col gap-4 pr-14">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <h2 class="text-base font-bold text-white">Historial de Movimientos / Extrato</h2>
+              <p class="text-xs text-slate-400">Selecciona filas para borrar las que quieras o vacía todo el historial de una vez</p>
+            </div>
+
+            <!-- Bulk Selection & Delete Actions -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="generatePdfReport()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl theme-accent-bg text-xs font-extrabold shadow-lg transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span>Relatório PDF / Imprimir</span>
+              </button>
+              <button type="button" id="btnSelectAllVisible" onclick="toggleSelectAllVisible()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">
+                Seleccionar todo
+              </button>
+              <button type="button" id="btnDeleteSelected" onclick="deleteSelectedMovements()" class="hidden px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white shadow-lg shadow-rose-600/20 transition">
+                Borrar seleccionados (<span id="selectedCountBadge">0</span>)
+              </button>
+              <button type="button" id="btnDeleteAllMovements" onclick="deleteAllMovements()" class="px-3.5 py-2 rounded-xl bg-rose-950/70 hover:bg-rose-600 border border-rose-500/40 text-xs font-bold text-rose-200 hover:text-white transition">
+                Borrar todo
+              </button>
+            </div>
+          </div>
+
+          <!-- Filters -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select id="filterType" onchange="renderAll()" class="px-3 py-2 rounded-xl theme-input border text-xs font-medium text-slate-200 focus:outline-none">
+              <option value="ALL">Todos (Entradas y Gastos)</option>
+              <option value="Entrada">Solo Entradas (+)</option>
+              <option value="Salida">Solo Gastos (-)</option>
+            </select>
+            <select id="filterCategory" onchange="renderAll()" class="px-3 py-2 rounded-xl theme-input border text-xs font-medium text-slate-200 focus:outline-none">
+              <option value="ALL">Todas las Categorías</option>
+            </select>
+            <input type="text" id="filterSearch" oninput="renderAll()" placeholder="Buscar..." class="px-3 py-2 rounded-xl theme-input border text-xs text-white focus:outline-none w-36 sm:w-44" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-black/30 border-b border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <th class="py-3.5 px-4 w-10 text-center">
+                  <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAllFromHeader(this.checked)" title="Seleccionar visibles" class="w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+                </th>
+                <th class="py-3.5 px-4">Fecha</th>
+                <th class="py-3.5 px-4">Descripción</th>
+                <th class="py-3.5 px-4">Categoría</th>
+                <th class="py-3.5 px-4 text-right">Entrada (+)</th>
+                <th class="py-3.5 px-4 text-right">Gasto (-)</th>
+                <th class="py-3.5 px-4 text-right">Saldo Acum.</th>
+                <th class="py-3.5 px-4 text-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="movementsTableBody" class="divide-y divide-slate-800/70 text-sm">
+              <!-- Rows injected via JS -->
+            </tbody>
+          </table>
+        </div>
+        <div id="emptyState" class="hidden py-12 text-center">
+          <p class="text-slate-400 text-sm">No hay movimientos en este día, mes o filtro seleccionado.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: SIMULADOR 12x36 + BIKE                            -->
+    <!-- ========================================================= -->
+    <div id="view-simulator" class="hidden space-y-6">
+      <section class="theme-card border rounded-2xl p-6 shadow-lg relative">
+        <button onclick="openHelp('simulador')" title="¿Cómo usar el Simulador?" class="absolute top-4 right-4 w-7 h-7 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold text-slate-200 hover:text-white flex items-center justify-center transition">
+          ?
+        </button>
+
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-800 pb-5 mb-6 pr-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider theme-accent-text">Planificador de Escala</span>
+            <h2 class="text-xl font-extrabold text-white mt-0.5">Simulador de Ingresos Mensuales (CLT 12x36 + Bike)</h2>
+            <p class="text-sm text-slate-400 mt-1">
+              Calcula cuánto vas a juntar al mes combinando tu escala 12x36 y tus días de <em>folga</em> en bici.
+            </p>
+          </div>
+          <div class="theme-accent-soft border rounded-2xl px-5 py-3.5 text-right shrink-0">
+            <div class="text-xs font-semibold theme-accent-text">Potencial Total Estimado / Mes</div>
+            <div id="simTotalMonthly" class="text-2xl sm:text-3xl font-extrabold theme-accent-text">R$ 2.918,00</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Block 1: Trabajo Fijo CLT 12x36 -->
+          <div class="bg-black/25 border border-slate-800 rounded-2xl p-5 space-y-5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full theme-accent-bg"></span>
+                1. Trabajo Fijo CLT (Escala 12x36)
+              </h3>
+              <span id="simSubtotalClt" class="text-sm font-extrabold theme-accent-text">R$ 1.768,00</span>
+            </div>
+
+            <!-- Salario Base -->
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-slate-300">Salario Base Mensual (R$)</span>
+                <span id="simSalaryLabel" class="theme-accent-text font-bold">R$ 1.600,00</span>
+              </div>
+              <input type="number" id="simSalary" value="1600" min="0" step="50" oninput="updateSimulator()" class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-sm font-bold text-white focus:outline-none" />
+            </div>
+
+            <!-- Semanas de 3 días (R$ 36) -->
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-slate-300">Semanas de 3 días trabajados (R$ 36/sem)</span>
+                <span class="text-teal-300 font-bold"><span id="simWeeks3Val">2</span> sem = <span id="simWeeks3Total">R$ 72,00</span></span>
+              </div>
+              <input type="range" id="simWeeks3" min="0" max="5" value="2" oninput="updateSimulator()" class="w-full" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <span>0 sem</span><span>2 sem</span><span>5 sem</span>
+              </div>
+            </div>
+
+            <!-- Semanas de 4 días (R$ 48) -->
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-slate-300">Semanas de 4 días trabajados (R$ 48/sem)</span>
+                <span class="text-teal-300 font-bold"><span id="simWeeks4Val">2</span> sem = <span id="simWeeks4Total">R$ 96,00</span></span>
+              </div>
+              <input type="range" id="simWeeks4" min="0" max="5" value="2" oninput="updateSimulator()" class="w-full" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <span>0 sem</span><span>2 sem</span><span>5 sem</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Block 2: Apps en Bicicleta (Días de Folga) -->
+          <div class="bg-black/25 border border-slate-800 rounded-2xl p-5 space-y-5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+                2. Entregas en Bike (Días de Folga)
+              </h3>
+              <span id="simSubtotalBike" class="text-sm font-extrabold text-sky-400">R$ 1.150,00</span>
+            </div>
+
+            <!-- iFood Bike -->
+            <div class="p-3.5 rounded-xl theme-card border space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold text-rose-400 uppercase tracking-wider">iFood Entregas (Bike)</span>
+                <span id="simIfoodTotal" class="text-sm font-extrabold text-white">R$ 750,00</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-1">Días de folga / mes</label>
+                  <input type="number" id="simIfoodDays" value="10" min="0" max="31" oninput="updateSimulator()" class="w-full px-3 py-2 rounded-lg theme-input border text-sm font-bold text-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-1">Promedio día (R$ 50-100)</label>
+                  <input type="number" id="simIfoodAvg" value="75" min="0" max="500" oninput="updateSimulator()" class="w-full px-3 py-2 rounded-lg theme-input border text-sm font-bold text-white" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Uber Bike -->
+            <div class="p-3.5 rounded-xl theme-card border space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold text-sky-400 uppercase tracking-wider">Uber Entregas (Bike)</span>
+                <span id="simUberTotal" class="text-sm font-extrabold text-white">R$ 400,00</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-1">Días de folga / mes</label>
+                  <input type="number" id="simUberDays" value="10" min="0" max="31" oninput="updateSimulator()" class="w-full px-3 py-2 rounded-lg theme-input border text-sm font-bold text-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-1">Promedio día (R$ 30-50)</label>
+                  <input type="number" id="simUberAvg" value="40" min="0" max="500" oninput="updateSimulator()" class="w-full px-3 py-2 rounded-lg theme-input border text-sm font-bold text-white" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Comparison Bar -->
+        <div class="mt-6 pt-5 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="text-xs text-slate-400">
+            Con esta combinación, el <strong id="simCltShare" class="theme-accent-text">61%</strong> viene de tu trabajo fijo 12x36 y el <strong id="simBikeShare" class="text-sky-300">39%</strong> extra lo generas en tus días libres con la bicicleta.
+          </div>
+          <button onclick="switchTab('dashboard')" class="px-5 py-2.5 rounded-xl theme-accent-bg font-bold text-xs sm:text-sm transition shrink-0">
+            Volver al Panel Principal
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: CAJITA DE METAS (SAVINGS GOALS PIGGY BANK)        -->
+    <!-- ========================================================= -->
+    <div id="view-goals" class="hidden space-y-6">
+      <!-- Top Summary Card for Surplus Money Available for Goals -->
+      <section class="theme-card border rounded-2xl p-5 sm:p-6 shadow-lg relative">
+        <button onclick="openHelp('metas_resumen')" title="¿Cómo funciona la Cajita de Metas?" class="absolute top-4 right-4 w-7 h-7 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold text-slate-200 hover:text-white flex items-center justify-center transition">
+          ?
+        </button>
+
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pr-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider theme-accent-text">Cajita de Ahorro / Caixinha de Metas</span>
+            <h2 class="text-xl font-extrabold text-white mt-0.5">Guarda el dinero que te sobra para tus metas</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Separa lo que te sobra de tu trabajo 12x36 y entregas en bici, y mira exactamente cuánto falta para cada meta.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 shrink-0">
+            <div class="bg-black/30 border border-slate-800 rounded-xl px-4 py-3">
+              <div class="text-[11px] font-semibold text-slate-400">Sobra Disponible</div>
+              <div id="goalsAvailableSurplus" class="text-base sm:text-lg font-extrabold text-emerald-400 mt-0.5">R$ 0,00</div>
+            </div>
+            <div class="bg-black/30 border border-slate-800 rounded-xl px-4 py-3">
+              <div class="text-[11px] font-semibold text-slate-400">Guardado en Cajitas</div>
+              <div id="goalsTotalSaved" class="text-base sm:text-lg font-extrabold theme-accent-text mt-0.5">R$ 0,00</div>
+            </div>
+            <div class="col-span-2 sm:col-span-1 bg-black/30 border border-slate-800 rounded-xl px-4 py-3">
+              <div class="text-[11px] font-semibold text-slate-400">Total que Falta</div>
+              <div id="goalsTotalRemaining" class="text-base sm:text-lg font-extrabold text-amber-400 mt-0.5">R$ 0,00</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Create Goal Form + Goals Cards Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Create New Goal Box (4 cols) -->
+        <section class="lg:col-span-4 theme-card border rounded-2xl p-5 shadow-lg h-fit relative">
+          <button onclick="openHelp('metas_crear')" title="¿Cómo crear una meta?" class="absolute top-4 right-4 w-7 h-7 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold text-slate-200 hover:text-white flex items-center justify-center transition">
+            ?
+          </button>
+
+          <h3 class="text-base font-bold text-white mb-1 pr-8">Crear Nueva Cajita / Meta</h3>
+          <p class="text-xs text-slate-400 mb-4">Ponle nombre y cuánto dinero necesitas juntar</p>
+
+          <form id="goalForm" class="space-y-4">
+            <div>
+              <label for="goalTitle" class="block text-xs font-semibold text-slate-400 mb-1.5">Nombre de la Meta</label>
+              <input type="text" id="goalTitle" placeholder="Ej: Celular nuevo / Mejora Bike" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-sm text-white focus:outline-none" />
+            </div>
+            <div>
+              <label for="goalTarget" class="block text-xs font-semibold text-slate-400 mb-1.5">Valor Total de la Meta (R$)</label>
+              <input type="number" id="goalTarget" step="0.01" min="1" placeholder="Ej: 1200.00" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-sm font-bold text-white focus:outline-none" />
+            </div>
+            <div>
+              <label for="goalInitial" class="block text-xs font-semibold text-slate-400 mb-1.5">Dinero inicial guardado (Opcional R$)</label>
+              <input type="number" id="goalInitial" step="0.01" min="0" value="0" class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-sm font-bold text-white focus:outline-none" />
+            </div>
+            <button type="submit" class="w-full py-3 px-4 rounded-xl theme-accent-bg font-extrabold text-sm shadow-lg transition">
+              + Crear Cajita de Meta
+            </button>
+          </form>
+        </section>
+
+        <!-- Right: Active Goal Boxes (8 cols) -->
+        <section class="lg:col-span-8 space-y-4 relative">
+          <div class="theme-card border rounded-2xl p-5 shadow-lg relative">
+            <button onclick="openHelp('metas_lista')" title="¿Cómo guardar dinero que sobra en cada cajita?" class="absolute top-4 right-4 w-7 h-7 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold text-slate-200 hover:text-white flex items-center justify-center transition">
+              ?
+            </button>
+            <h3 class="text-base font-bold text-white mb-1 pr-8">Tus Cajitas de Metas</h3>
+            <p class="text-xs text-slate-400 mb-4">Usa el botón de cada cajita para meter dinero que sobra o sacar si lo necesitas</p>
+
+            <div id="goalsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 4: CALENDARIO 12x36 (ENERO A DICIEMBRE 2026 - 2027)  -->
+    <!-- ========================================================= -->
+    <div id="view-calendar" class="hidden space-y-6">
+      <!-- Top Header, Legend, Year Switcher & Summary -->
+      <section class="theme-card border rounded-2xl p-5 sm:p-6 shadow-lg relative">
+        <button onclick="openHelp('calendario_12x36')" title="¿Cómo funciona el Calendario 12x36?" class="absolute top-4 right-4 w-7 h-7 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold text-slate-200 hover:text-white flex items-center justify-center transition">
+          ?
+        </button>
+
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pr-8 pb-5 border-b border-slate-800">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider theme-accent-text">Escala 12x36 • Base 21/11/2026 = Folga</span>
+            <h2 class="text-xl font-extrabold text-white mt-0.5">Calendario Anual (Enero a Diciembre)</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Ya viene calculado un día sí y un día no desde el <strong>21/11/2026 (Folga)</strong>. Toca cualquier día para marcar <strong>iFood (Rojo)</strong> o <strong>Uber (Negro)</strong>.
+            </p>
+          </div>
+
+          <!-- Year Switcher 2026 / 2027 -->
+          <div class="flex items-center gap-2 self-start lg:self-auto">
+            <div class="inline-flex p-1 rounded-xl theme-input border border-slate-700">
+              <button type="button" id="calYearBtn-2026" onclick="setCalendarYear(2026)" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold theme-accent-bg transition">
+                Año 2026
+              </button>
+              <button type="button" id="calYearBtn-2027" onclick="setCalendarYear(2027)" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition">
+                Año 2027
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Color Legend + Annual Counters -->
+        <div class="pt-4 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+          <!-- 4 Colors Legend -->
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-600/20 border border-blue-500/40 text-xs font-bold text-blue-200">
+              <span class="w-3.5 h-3.5 rounded bg-blue-600 inline-block"></span>
+              <span>Azul: Trabajo CLT (12x36)</span>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-orange-500/20 border border-orange-500/40 text-xs font-bold text-orange-200">
+              <span class="w-3.5 h-3.5 rounded bg-orange-500 inline-block"></span>
+              <span>Naranja: Folga (Libre)</span>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-red-600/20 border border-red-500/40 text-xs font-bold text-red-200">
+              <span class="w-3 h-3 rounded-full bg-red-600 inline-block"></span>
+              <span>Rojo (Opcional): iFood Bike</span>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-neutral-900 border border-slate-500 text-xs font-bold text-slate-200">
+              <span class="w-3 h-3 rounded-full bg-neutral-950 border border-slate-300 inline-block"></span>
+              <span>Negro (Opcional): Uber Bike</span>
+            </div>
+          </div>
+
+          <!-- Year Counters -->
+          <div id="calendarYearStats" class="flex flex-wrap items-center gap-2 text-xs">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 Months Grid (Enero hasta Diciembre) -->
+      <section id="calendarMonthsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+        <!-- 12 Month Cards rendered by JS -->
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-500 border-t border-slate-900 mt-8">
+    Control Financiero Personal 12x36 + Bike • Guardado automático activo en este navegador.
+  </footer>
+
+  <!-- Application Logic -->
+  <script>
+    // =========================================================================
+    // 1. HELP EXPLANATIONS ('?' BUTTON IN EVERY WINDOW)
+    // =========================================================================
+    const HELP_CONTENT = {
+      periodo: {
+        title: 'Control por Días, Meses y Años',
+        html: `
+          <p><strong>🇪🇸 Español:</strong> Aquí eliges qué tiempo quieres revisar. Puedes ver <strong>Todo</strong> tu historial, o filtrar solo <strong>Por Día</strong> (ej. hoy o ayer en la bici), <strong>Por Mes</strong> o <strong>Por Año</strong>. Todos los números y gráficos cambian solos.</p>
+          <p><strong>🇧🇷 Português:</strong> Aqui você escolhe o período que deseja ver: <strong>Tudo</strong>, <strong>Por Dia</strong>, <strong>Por Mês</strong> ou <strong>Por Ano</strong>. Todos os valores e gráficos atualizam na hora.</p>
+        `
+      },
+      kpi_entradas: {
+        title: 'Total Entradas (Dinero que entra)',
+        html: `
+          <p><strong>🇪🇸 Español:</strong> Es la suma de todo el dinero que te entró en el período elegido: tu <strong>Salario CLT (R$ 1.600)</strong>, tus bonos semanales de <strong>R$ 36 o R$ 48</strong>, y lo que hiciste en <strong>iFood y Uber Bike</strong>.</p>
+          <p><strong>🇧🇷 Português:</strong> É a soma de todo o dinheiro que entrou (Salário CLT, bônus semanal 12x36, iFood e Uber Bike).</p>
+        `
+      },
+      kpi_gastos: {
+        title: 'Total Gastos / Salidas',
+        html: `
+          <p><strong>🇪🇸 Español:</strong> Muestra todo el dinero que salió de tu bolsillo (comida en ruta, repuestos de la bicicleta, alquiler, mercado, recibos o deudas).</p>
+          <p><strong>🇧🇷 Português:</strong> Mostra tudo o que saiu do seu bolso (lanche na rota, manutenção da bike, aluguel, mercado, contas).</p>
+        `
+      },
+      kpi_saldo: {
+        title: 'Saldo Disponible o Exceso en Rojo',
+        html: `
+          <p><strong>🇪🇸 Español:</strong> Resta tus Gastos de tus Entradas. Si es positivo, es el dinero limpio que te queda. Si gastaste más de lo que entró, se pondrá en <strong>ROJO</strong> avisándote cuánto salió de más.</p>
+          <p><strong>🇧🇷 Português:</strong> É o que sobra (Entradas menos Gastos). Se você gastar mais do que ganhou, fica em <strong>VERMELHO</strong> mostrando quanto saiu a mais.</p>
+        `
+      },
+      kpi_exceso: {
+        title: 'Estado de Gastos y Excesos',
+        html: `
+          <p><strong>🇪🇸 Español:</strong> La barra te avisa qué porcentaje de tus entradas te queda libre. Si los gastos pasan el 100% de lo que entró, la tarjeta cambia a <strong>rojo intenso</strong> para alertarte.</p>
+          <p><strong>🇧🇷 Português:</strong> Mostra quanto % das suas entradas ainda está livre. Se os gastos passarem de 100%, fica em vermelho.</p>
+        `
+      },
+      alerta_rojo: {
+        title: 'Alerta Roja: Lo que sale de más',
+        html: `
+          <p><strong>🇪🇸 Español:</strong> Este aviso rojo aparece automáticamente solo cuando tus <strong>Gastos superan tus Entradas</strong> en el día, mes o año seleccionado, mostrándote la diferencia exacta que salió de más.</p>
+          <p><strong>🇧🇷 Português:</strong> Este aviso vermelho aparece automaticamente quando seus <strong>Gastos são maiores que suas Entradas</strong>, mostrando exatamente quanto saiu a mais.</p>
+        `
+      },
+      atajos: {
+        title: 'Atajos Rápidos (+ y -)',
+        html: `
+          <p><strong>🇪🇸 Español:</strong> Los botones verdes/azules de arriba anotan rápido tus entradas habituales (Salario, R$ 36, R$ 48, iFood, Uber). Los botones rojos de abajo te ayudan a anotar gastos rápidos como agua/comida en ruta o arreglos de la bici.</p>
+          <p><strong>🇧🇷 Português:</strong> Um toque para lançar rápido suas entradas (Salário, R$ 36, R$ 48, iFood, Uber) ou seus gastos do dia a dia.</p>
+        `
+      },
+      formulario: {
+        title: 'Registrar Entrada o Gasto',
+        html: `
+          <p><strong>🇪🇸 Español:</strong> Elige arriba si es <strong>+ Entrada</strong> (dinero que entra) o <strong>- Gasto</strong> (dinero que sale), pon la fecha, el valor en R$, la categoría y una nota corta. Se guarda solo al instante.</p>
+          <p><strong>🇧🇷 Português:</strong> Escolha se é <strong>+ Entrada</strong> ou <strong>- Gasto</strong>, coloque a data, o valor em R$, a categoria e salve. Fica salvo automaticamente.</p>
+        `
+      },
+      grafico_entradas: {
+        title: 'Gráfico: Origen de tus Entradas',
+        html: `
+          <p><strong>🇪🇸 Español:</strong> Te muestra en colores de dónde viene tu dinero (qué parte es de tu trabajo fijo CLT 12x36 y qué parte ganaste pedaleando en iFood y Uber).</p>
+          <p><strong>🇧🇷 Português:</strong> Mostra de onde vem o seu dinheiro (Salário CLT, bônus semanal, iFood e Uber Bike).</p>
+        `
+      },
+      grafico_balance: {
+        title: 'Gráfico: Entradas vs Gastos',
+        html: `
+          <p><strong>🇪🇸 Español:</strong> Compara lado a lado la barra verde (lo que entró) contra la barra roja (lo que salió). Si gastaste de más, aparece una barra roja extra con el exceso.</p>
+          <p><strong>🇧🇷 Português:</strong> Compara o que entrou (verde) com o que saiu (vermelho) e mostra se houve excesso de gastos.</p>
+        `
+      },
+      desglose: {
+        title: 'Resumen por Fuente y Gastos',
+        html: `
+          <p><strong>🇪🇸 Español:</strong> Aquí ves cuánto llevas acumulado en cada fuente (Salario, Bono 12x36, iFood, Uber) y cuánto llevas gastado en ruta o gastos fijos.</p>
+          <p><strong>🇧🇷 Português:</strong> Resumo rápido de quanto você já ganhou em cada aplicativo/trabalho e quanto gastou no período.</p>
+        `
+      },
+      historial: {
+        title: 'Historial de Movimientos (PDF, Seleccionar y Borrar)',
+        html: `
+          <p><strong>🇪🇸 Español:</strong> Toca <strong>Relatório PDF / Imprimir</strong> para generar un informe completo con el resumen por categorías y todos tus movimientos listo para guardar como PDF o imprimir. También puedes marcar casillas para borrar filas o usar <strong>Borrar todo</strong>.</p>
+          <p><strong>🇧🇷 Português:</strong> Toque em <strong>Relatório PDF / Imprimir</strong> para gerar um relatório completo com todas as categorias e movimentos para salvar em PDF ou imprimir.</p>
+        `
+      },
+      simulador: {
+        title: 'Simulador de Ingresos 12x36 + Bike',
+        html: `
+          <p><strong>🇪🇸 Español:</strong> Sirve para planificar tu mes sin tocar tus datos reales. Mueve las barras de semanas de 3 o 4 días y escribe cuántos días de <em>folga</em> vas a salir en bici para ver cuánto dinero puedes juntar.</p>
+          <p><strong>🇧🇷 Português:</strong> Simule quanto você pode ganhar no mês juntando sua escala 12x36 com os dias de folga na bike.</p>
+        `
+      },
+      metas_resumen: {
+        title: 'Cajita de Metas (Dinero que sobra)',
+        html: `
+          <p><strong>🇪🇸 Español:</strong> Aquí ves cuánto dinero libre te sobra de tus ingresos menos gastos y cuánto ya tienes guardado en tus cajitas de metas.</p>
+          <p><strong>🇧🇷 Português:</strong> Aqui você vê quanto dinheiro sobra para guardar e quanto já está separado nas suas caixinhas de metas.</p>
+        `
+      },
+      metas_crear: {
+        title: 'Crear una Cajita de Meta',
+        html: `
+          <p><strong>🇪🇸 Español:</strong> Crea una cajita para cualquier objetivo (un celular, arreglo grande de la bici, ahorro) y escribe cuánto cuesta. La app calculará automáticamente cuánto falta.</p>
+          <p><strong>🇧🇷 Português:</strong> Crie uma caixinha para qualquer objetivo e veja exatamente quanto falta para alcançar.</p>
+        `
+      },
+      metas_lista: {
+        title: 'Guardar Dinero que Sobra en tu Meta',
+        html: `
+          <p><strong>🇪🇸 Español:</strong> Cada tarjeta muestra una barra de progreso y en negrita <strong>cuánto falta para llegar a esa meta</strong>. Puedes sumar dinero con los botones rápidos (+R$ 20, +R$ 50 o todo lo que sobra).</p>
+          <p><strong>🇧🇷 Português:</strong> Mostra quanto falta para atingir a meta e permite guardar o dinheiro que sobra com um toque.</p>
+        `
+      },
+      calendario_12x36: {
+        title: 'Calendario 12x36 (2026 - 2027)',
+        html: `
+          <p><strong>🇪🇸 Español:</strong> Ya viene marcado un día sí y un día no tomando como base el <strong>21/11/2026 = Folga (Naranja)</strong> y el <strong>22/11/2026 = Trabajo (Azul)</strong>. Toca cualquier día para marcar opcionalmente si trabajaste en <strong>iFood (Rojo)</strong>, <strong>Uber (Negro)</strong> o los dos.</p>
+          <p><strong>🇧🇷 Português:</strong> Escala 12x36 já configurada a partir de <strong>21/11/2026 = Folga (Laranja)</strong> e <strong>22/11/2026 = Trabalho (Azul)</strong>. Toque em qualquer dia para marcar iFood (Vermelho) ou Uber (Preto).</p>
+        `
+      }
+    };
+
+    function openHelp(key) {
+      const item = HELP_CONTENT[key];
+      if (!item) return;
+      document.getElementById('helpModalTitle').textContent = item.title;
+      document.getElementById('helpModalBody').innerHTML = item.html;
+      const modal = document.getElementById('helpModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeHelpModal() {
+      const modal = document.getElementById('helpModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 2. CHROME-STYLE THEME CUSTOMIZER & BACKUP/RESTORE
+    // =========================================================================
+    const THEME_STORAGE_KEY = 'finanzas_theme_12x36_v1';
+    const PRESET_THEMES = [
+      { id: 'emerald', name: 'Verde Bike', accent: '#10b981', hover: '#34d399', bgMain: '#080e1a', bgCard: '#0f172a', border: '#1e293b', contrast: '#06281e' },
+      { id: 'ocean', name: 'Azul CLT', accent: '#38bdf8', hover: '#7dd3fc', bgMain: '#07111e', bgCard: '#0c1c30', border: '#1e3a5f', contrast: '#082f49' },
+      { id: 'amber', name: 'Naranja Folga', accent: '#f59e0b', hover: '#fbbf24', bgMain: '#120e08', bgCard: '#1c160d', border: '#3f2e17', contrast: '#1f1300' },
+      { id: 'violet', name: 'Morado Chrome', accent: '#a855f7', hover: '#c084fc', bgMain: '#0f091a', bgCard: '#19102b', border: '#322054', contrast: '#ffffff' },
+      { id: 'rose', name: 'Rojo iFood', accent: '#f43f5e', hover: '#fb7185', bgMain: '#14080c', bgCard: '#210d14', border: '#471929', contrast: '#ffffff' },
+      { id: 'slate', name: 'Negro Uber', accent: '#e2e8f0', hover: '#ffffff', bgMain: '#050505', bgCard: '#121212', border: '#27272a', contrast: '#09090b' }
+    ];
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function getContrastColor(hex) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      const yiq = (r * 299 + g * 587 + b * 114) / 1000;
+      return yiq >= 150 ? '#080e1a' : '#ffffff';
+    }
+
+    function applyThemeVars(themeObj) {
+      const root = document.documentElement;
+      root.style.setProperty('--accent', themeObj.accent);
+      root.style.setProperty('--accent-hover', themeObj.hover || themeObj.accent);
+      root.style.setProperty('--accent-soft', hexToRgba(themeObj.accent, 0.14));
+      root.style.setProperty('--accent-border', hexToRgba(themeObj.accent, 0.35));
+      root.style.setProperty('--accent-contrast', themeObj.contrast || getContrastColor(themeObj.accent));
+      root.style.setProperty('--bg-main', themeObj.bgMain || '#080e1a');
+      root.style.setProperty('--bg-card', themeObj.bgCard || '#0f172a');
+      root.style.setProperty('--bg-input', themeObj.bgMain || '#080e1a');
+      root.style.setProperty('--border-card', themeObj.border || '#1e293b');
+
+      const picker = document.getElementById('customAccentPicker');
+      const hexLabel = document.getElementById('customColorHex');
+      if (picker) picker.value = themeObj.accent;
+      if (hexLabel) hexLabel.textContent = themeObj.accent.toUpperCase();
+    }
+
+    function renderPresetThemesGrid(activeId = null) {
+      const grid = document.getElementById('presetThemesGrid');
+      if (!grid) return;
+      grid.innerHTML = PRESET_THEMES.map(t => {
+        const isSelected = activeId === t.id;
+        return `
+          <button type="button" onclick="selectPresetTheme('${t.id}')"
+            class="p-2.5 rounded-xl border ${isSelected ? 'border-white bg-white/10' : 'border-slate-800 bg-black/25 hover:border-slate-600'} flex items-center gap-2.5 text-left transition">
+            <span class="w-5 h-5 rounded-full shrink-0 border border-white/20 shadow" style="background:${t.accent};"></span>
+            <span class="text-xs font-bold text-white truncate">${t.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectPresetTheme(id) {
+      const found = PRESET_THEMES.find(t => t.id === id);
+      if (!found) return;
+      applyThemeVars(found);
+      renderPresetThemesGrid(id);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify(found));
+      } catch (e) {}
+    }
+
+    function applyCustomAccent(hexColor) {
+      const customObj = {
+        id: 'custom',
+        name: 'Personalizado',
+        accent: hexColor,
+        hover: hexColor,
+        bgMain: '#080e1a',
+        bgCard: '#0f172a',
+        border: '#1e293b',
+        contrast: getContrastColor(hexColor)
+      };
+      applyThemeVars(customObj);
+      renderPresetThemesGrid(null);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify(customObj));
+      } catch (e) {}
+    }
+
+    function loadSavedTheme() {
+      let saved = PRESET_THEMES[0];
+      try {
+        const raw = localStorage.getItem(THEME_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.accent) saved = parsed;
+        }
+      } catch (e) {}
+      applyThemeVars(saved);
+      renderPresetThemesGrid(saved.id || null);
+    }
+
+    function toggleThemeDrawer(show) {
+      const drawer = document.getElementById('themeDrawer');
+      if (!drawer) return;
+      if (show) {
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+      } else {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+      }
+    }
+
+    function downloadBackupFile() {
+      const payload = {
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        movements,
+        goals,
+        calCustomData,
+        theme: JSON.parse(localStorage.getItem(THEME_STORAGE_KEY) || 'null')
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const today = new Date().toISOString().split('T')[0];
+      a.href = url;
+      a.download = `Copia_Control_Financiero_${today}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Copia de seguridad descargada correctamente.');
+    }
+
+    function restoreBackupFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (Array.isArray(data.movements)) {
+            movements = data.movements;
+            saveData();
+          }
+          if (Array.isArray(data.goals)) {
+            goals = data.goals;
+            saveGoals();
+          }
+          if (data.calCustomData && typeof data.calCustomData === 'object') {
+            calCustomData = data.calCustomData;
+            saveCalendarData();
+          }
+          if (data.theme && data.theme.accent) {
+            applyThemeVars(data.theme);
+            renderPresetThemesGrid(data.theme.id || null);
+            localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify(data.theme));
+          }
+          populateYearOptions();
+          renderAll();
+          renderGoals();
+          renderCalendar();
+          toggleThemeDrawer(false);
+          showToast('¡Copia de seguridad cargada con éxito!');
+        } catch (err) {
+          showToast('El archivo de copia no es válido.', 'error');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 3. CATEGORIES, CATEGORY LOGOS & INITIAL SAMPLE DATA (Bilingual ES/PT, BRL R$)
+    // =========================================================================
+    const CATEGORIES = {
+      Entrada: [
+        'Salario CLT',
+        'Bono Semanal 12x36',
+        'iFood Entregas Bike',
+        'Uber Entregas Bike',
+        'Propinas / Extras',
+        'Otros Ingresos'
+      ],
+      Salida: [
+        'Vivienda / Alquiler',
+        'Alimentación / Mercado',
+        'Comida/Hidratación en Ruta',
+        'Mantenimiento Bike',
+        'Servicios (Luz/Internet/Tel)',
+        'Deudas / Tarjeta',
+        'Ocio / Personal',
+        'Otros Gastos'
+      ]
+    };
+
+    const CATEGORY_META = {
+      'Salario CLT': {
+        short: 'CLT',
+        bg: '#10b981',
+        fg: '#06281e',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="w-3.5 h-3.5"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>'
+      },
+      'Bono Semanal 12x36': {
+        short: '12x36',
+        bg: '#14b8a6',
+        fg: '#042f2e',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="w-3.5 h-3.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>'
+      },
+      'iFood Entregas Bike': {
+        short: 'iFood',
+        bg: '#ea1d2c',
+        fg: '#ffffff',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="w-3.5 h-3.5"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 100-2 1 1 0 000 2zm-3 11.5V14l-3-3 4-3 2 3h3"/></svg>'
+      },
+      'Uber Entregas Bike': {
+        short: 'Uber',
+        bg: '#111827',
+        fg: '#ffffff',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="w-3.5 h-3.5"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M5.5 17.5L9 9h5l4.5 8.5M9 9l-1-3h3"/></svg>'
+      },
+      'Propinas / Extras': {
+        short: 'Extra',
+        bg: '#f59e0b',
+        fg: '#1f1300',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="w-3.5 h-3.5"><path d="M12 2l2.9 6.1L22 9.2l-5 4.9 1.2 6.9L12 17.8 5.8 21 7 14.1 2 9.2l7.1-1.1L12 2z"/></svg>'
+      },
+      'Otros Ingresos': {
+        short: '+In',
+        bg: '#38bdf8',
+        fg: '#082f49',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="w-3.5 h-3.5"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>'
+      },
+      'Vivienda / Alquiler': {
+        short: 'Casa',
+        bg: '#6366f1',
+        fg: '#ffffff',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="w-3.5 h-3.5"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>'
+      },
+      'Alimentación / Mercado': {
+        short: 'Merca',
+        bg: '#f97316',
+        fg: '#ffffff',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="w-3.5 h-3.5"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.4 11.2a2 2 0 002 1.6h8.8a2 2 0 001.9-1.4L22 7H6"/></svg>'
+      },
+      'Comida/Hidratación en Ruta': {
+        short: 'Ruta',
+        bg: '#06b6d4',
+        fg: '#042f2e',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="w-3.5 h-3.5"><path d="M9 3h6l1 4v12a2 2 0 01-2 2h-4a2 2 0 01-2-2V7l1-4zM8 11h8"/></svg>'
+      },
+      'Mantenimiento Bike': {
+        short: 'Taller',
+        bg: '#eab308',
+        fg: '#1f1600',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="w-3.5 h-3.5"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 005.4-5.4l-2.2 2.2-2.2-2.2 2.2-2.2z"/></svg>'
+      },
+      'Servicios (Luz/Internet/Tel)': {
+        short: 'Serv',
+        bg: '#8b5cf6',
+        fg: '#ffffff',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="w-3.5 h-3.5"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>'
+      },
+      'Deudas / Tarjeta': {
+        short: 'Card',
+        bg: '#f43f5e',
+        fg: '#ffffff',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="w-3.5 h-3.5"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>'
+      },
+      'Ocio / Personal': {
+        short: 'Ocio',
+        bg: '#ec4899',
+        fg: '#ffffff',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="w-3.5 h-3.5"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>'
+      },
+      'Otros Gastos': {
+        short: 'Gasto',
+        bg: '#64748b',
+        fg: '#ffffff',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="w-3.5 h-3.5"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2zM9 7h6M9 11h6"/></svg>'
+      }
+    };
+
+    function getCategoryLogoBadge(category, includeName = true) {
+      const meta = CATEGORY_META[category] || {
+        short: 'Cat',
+        bg: '#475569',
+        fg: '#ffffff',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="w-3.5 h-3.5"><circle cx="12" cy="12" r="8"/></svg>'
+      };
+      return `
+        <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-[11px] font-bold border border-white/10 bg-black/30 text-slate-100">
+          <span class="w-5 h-5 rounded-full flex items-center justify-center shrink-0 shadow-xs" style="background-color: ${meta.bg}; color: ${meta.fg};">
+            ${meta.svg}
+          </span>
+          ${includeName ? `<span>${escapeHtml(category)}</span>` : ''}
+        </span>
+      `;
+    }
+
+    const STORAGE_KEY = 'finanzas_12x36_bike_v2';
+    let periodMode = 'ALL'; // 'ALL' | 'DAY' | 'MONTH' | 'YEAR'
+
+    function getDefaultMovements() {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+
+      return [
+        {
+          id: 'm1',
+          date: `${yyyy}-${mm}-05`,
+          type: 'Entrada',
+          category: 'Salario CLT',
+          desc: 'Salario Mensual Fijo (Escala 12x36)',
+          amount: 1600.00
+        },
+        {
+          id: 'm2',
+          date: `${yyyy}-${mm}-07`,
+          type: 'Entrada',
+          category: 'Bono Semanal 12x36',
+          desc: 'Pago semanal 12x36 (Semana de 3 días)',
+          amount: 36.00
+        },
+        {
+          id: 'm3',
+          date: `${yyyy}-${mm}-08`,
+          type: 'Entrada',
+          category: 'iFood Entregas Bike',
+          desc: 'Folga en bici - Turno iFood',
+          amount: 85.00
+        },
+        {
+          id: 'm4',
+          date: `${yyyy}-${mm}-08`,
+          type: 'Entrada',
+          category: 'Uber Entregas Bike',
+          desc: 'Folga en bici - Turno Uber',
+          amount: 42.00
+        },
+        {
+          id: 'm5',
+          date: `${yyyy}-${mm}-08`,
+          type: 'Salida',
+          category: 'Comida/Hidratación en Ruta',
+          desc: 'Agua, isotónico y merienda haciendo entregas',
+          amount: 16.50
+        },
+        {
+          id: 'm6',
+          date: `${yyyy}-${mm}-10`,
+          type: 'Salida',
+          category: 'Vivienda / Alquiler',
+          desc: 'Pago mensual alquiler / habitación',
+          amount: 650.00
+        },
+        {
+          id: 'm7',
+          date: `${yyyy}-${mm}-14`,
+          type: 'Entrada',
+          category: 'Bono Semanal 12x36',
+          desc: 'Pago semanal 12x36 (Semana de 4 días)',
+          amount: 48.00
+        },
+        {
+          id: 'm8',
+          date: `${yyyy}-${mm}-15`,
+          type: 'Salida',
+          category: 'Mantenimiento Bike',
+          desc: 'Cámara de aire y lubricante de cadena',
+          amount: 45.00
+        },
+        {
+          id: 'm9',
+          date: `${yyyy}-${mm}-${dd}`,
+          type: 'Entrada',
+          category: 'iFood Entregas Bike',
+          desc: 'Folga hoy - Turno entregas en bicicleta',
+          amount: 90.00
+        }
+      ];
+    }
+
+    let movements = [];
+    let selectedMovementIds = new Set();
+    let currentVisibleIds = [];
+    let incomeChartInstance = null;
+    let balanceChartInstance = null;
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            movements = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.error('Error leyendo localStorage:', e);
+      }
+      movements = getDefaultMovements();
+      saveData();
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(movements));
+      } catch (e) {
+        console.error('Error guardando en localStorage:', e);
+      }
+    }
+
+    function formatBRL(val) {
+      return val.toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      });
+    }
+
+    // =========================================================================
+    // 4. PERIOD FILTER CONTROLS (DÍAS, MESES Y AÑOS)
+    // =========================================================================
+    function initPeriodControls() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+
+      document.getElementById('periodDayInput').value = `${yyyy}-${mm}-${dd}`;
+      document.getElementById('periodMonthInput').value = `${yyyy}-${mm}`;
+
+      populateYearOptions();
+    }
+
+    function populateYearOptions() {
+      const select = document.getElementById('periodYearSelect');
+      const currentVal = select.value;
+      const years = new Set([new Date().getFullYear()]);
+      movements.forEach(m => {
+        if (m.date && m.date.length >= 4) {
+          years.add(parseInt(m.date.slice(0, 4), 10));
+        }
+      });
+      const sortedYears = Array.from(years).sort((a, b) => b - a);
+      select.innerHTML = sortedYears.map(y => `<option value="${y}">${y}</option>`).join('');
+      if (currentVal && sortedYears.includes(parseInt(currentVal, 10))) {
+        select.value = currentVal;
+      }
+    }
+
+    function setPeriodMode(mode) {
+      periodMode = mode;
+      ['ALL', 'DAY', 'MONTH', 'YEAR'].forEach(m => {
+        const btn = document.getElementById(`periodBtn-${m}`);
+        if (m === mode) {
+          btn.className = 'period-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold theme-accent-bg transition';
+        } else {
+          btn.className = 'period-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition';
+        }
+      });
+
+      ['DAY', 'MONTH', 'YEAR'].forEach(m => {
+        const ctrl = document.getElementById(`periodControl-${m}`);
+        if (m === mode) {
+          ctrl.classList.remove('hidden');
+          ctrl.classList.add('flex');
+        } else {
+          ctrl.classList.add('hidden');
+          ctrl.classList.remove('flex');
+        }
+      });
+
+      renderAll();
+    }
+
+    function setQuickDay(offsetDays) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      document.getElementById('periodDayInput').value = d.toISOString().split('T')[0];
+      renderAll();
+    }
+
+    function filterByPeriod(list) {
+      if (periodMode === 'ALL') return list;
+      if (periodMode === 'DAY') {
+        const targetDay = document.getElementById('periodDayInput').value;
+        return targetDay ? list.filter(m => m.date === targetDay) : list;
+      }
+      if (periodMode === 'MONTH') {
+        const targetMonth = document.getElementById('periodMonthInput').value; // YYYY-MM
+        return targetMonth ? list.filter(m => m.date.startsWith(targetMonth)) : list;
+      }
+      if (periodMode === 'YEAR') {
+        const targetYear = document.getElementById('periodYearSelect').value; // YYYY
+        return targetYear ? list.filter(m => m.date.startsWith(targetYear)) : list;
+      }
+      return list;
+    }
+
+    // =========================================================================
+    // 5. TOAST & CONFIRM MODAL
+    // =========================================================================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success'
+        ? 'bg-emerald-950/95 border-emerald-500/50 text-emerald-100'
+        : type === 'error'
+        ? 'bg-rose-950/95 border-rose-500/50 text-rose-100'
+        : 'bg-slate-900/95 border-slate-600 text-slate-100';
+
+      toast.className = `pointer-events-auto border ${bgClass} px-4 py-3 rounded-xl shadow-2xl text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.innerHTML = `
+        <span>${message}</span>
+        <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white font-bold">✕</button>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      const modal = document.getElementById('confirmModal');
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+
+      const cancelBtn = document.getElementById('confirmCancelBtn');
+      const acceptBtn = document.getElementById('confirmAcceptBtn');
+
+      const close = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      cancelBtn.onclick = close;
+      acceptBtn.onclick = () => {
+        close();
+        onConfirm();
+      };
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // =========================================================================
+    // 6. TABS & FORM CONTROLS
+    // =========================================================================
+    function switchTab(tabName) {
+      const views = {
+        dashboard: document.getElementById('view-dashboard'),
+        simulator: document.getElementById('view-simulator'),
+        goals: document.getElementById('view-goals'),
+        calendar: document.getElementById('view-calendar')
+      };
+      const btns = {
+        dashboard: document.getElementById('tab-dashboard'),
+        simulator: document.getElementById('tab-simulator'),
+        goals: document.getElementById('tab-goals'),
+        calendar: document.getElementById('tab-calendar')
+      };
+
+      Object.keys(views).forEach(key => {
+        if (key === tabName) {
+          views[key].classList.remove('hidden');
+          btns[key].className = 'tab-btn whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-2 theme-accent-border theme-accent-text flex items-center gap-2 transition';
+        } else {
+          views[key].classList.add('hidden');
+          btns[key].className = 'tab-btn whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2 transition';
+        }
+      });
+
+      if (tabName === 'simulator') updateSimulator();
+      if (tabName === 'goals') renderGoals();
+      if (tabName === 'calendar') renderCalendar();
+    }
+
+    function populateCategoryDropdown(type, selectedVal = null) {
+      const select = document.getElementById('movCategory');
+      select.innerHTML = '';
+      CATEGORIES[type].forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        if (selectedVal === cat) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    function populateFilterCategoryDropdown() {
+      const select = document.getElementById('filterCategory');
+      const current = select.value;
+      select.innerHTML = '<option value="ALL">Todas las Categorías</option>';
+      const allCats = [...CATEGORIES.Entrada, ...CATEGORIES.Salida];
+      allCats.forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        if (current === cat) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    function setFormType(type) {
+      document.getElementById('movType').value = type;
+      const btnIn = document.getElementById('btnTypeEntrada');
+      const btnOut = document.getElementById('btnTypeSalida');
+      const submitBtn = document.getElementById('submitBtn');
+      const isEditing = Boolean(document.getElementById('editId').value);
+
+      if (type === 'Entrada') {
+        btnIn.className = 'py-2.5 px-3 rounded-lg text-sm font-bold bg-emerald-500 text-navy-950 shadow transition flex items-center justify-center gap-1.5';
+        btnOut.className = 'py-2.5 px-3 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition flex items-center justify-center gap-1.5';
+        submitBtn.className = 'flex-1 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition';
+        submitBtn.textContent = isEditing ? 'Actualizar Entrada' : 'Guardar Entrada (+)';
+      } else {
+        btnOut.className = 'py-2.5 px-3 rounded-lg text-sm font-bold bg-rose-500 text-white shadow transition flex items-center justify-center gap-1.5';
+        btnIn.className = 'py-2.5 px-3 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition flex items-center justify-center gap-1.5';
+        submitBtn.className = 'flex-1 py-3 px-4 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-sm shadow-lg shadow-rose-500/20 transition';
+        submitBtn.textContent = isEditing ? 'Actualizar Gasto' : 'Guardar Gasto (-)';
+      }
+
+      populateCategoryDropdown(type);
+    }
+
+    function setTodayDate() {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('movDate').value = today;
+    }
+
+    function resetFormState() {
+      document.getElementById('editId').value = '';
+      document.getElementById('editingBadge').classList.add('hidden');
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+      document.getElementById('formHeading').textContent = 'Registrar Entrada o Gasto';
+      document.getElementById('movAmount').value = '';
+      document.getElementById('movDesc').value = '';
+      setTodayDate();
+      setFormType('Entrada');
+    }
+
+    function quickAdd(type, desc, category, amount) {
+      const today = new Date().toISOString().split('T')[0];
+      movements.push({
+        id: 'mov_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        date: today,
+        type,
+        category,
+        desc,
+        amount: parseFloat(amount)
+      });
+      saveData();
+      populateYearOptions();
+      renderAll();
+      showToast(`Guardado automático: ${desc} (+${formatBRL(amount)})`);
+    }
+
+    function prefillForm(type, desc, category, suggestedAmount) {
+      resetFormState();
+      setFormType(type);
+      populateCategoryDropdown(type, category);
+      document.getElementById('movDesc').value = desc;
+      document.getElementById('movAmount').value = suggestedAmount;
+      const amountInput = document.getElementById('movAmount');
+      amountInput.focus();
+      amountInput.select();
+      showToast(`Ajusta el valor de ${category} y guarda`, 'info');
+    }
+
+    document.getElementById('movementForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const editId = document.getElementById('editId').value;
+      const type = document.getElementById('movType').value;
+      const date = document.getElementById('movDate').value;
+      const amount = parseFloat(document.getElementById('movAmount').value);
+      const category = document.getElementById('movCategory').value;
+      const desc = document.getElementById('movDesc').value.trim();
+
+      if (!date || isNaN(amount) || amount <= 0 || !desc) {
+        showToast('Completa todos los campos con un valor mayor a 0.', 'error');
+        return;
+      }
+
+      if (editId) {
+        const idx = movements.findIndex(m => m.id === editId);
+        if (idx !== -1) {
+          movements[idx] = { id: editId, date, type, category, desc, amount };
+          showToast('Movimiento actualizado y guardado.');
+        }
+      } else {
+        movements.push({
+          id: 'mov_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          date,
+          type,
+          category,
+          desc,
+          amount
+        });
+        const label = type === 'Entrada' ? 'Entrada' : 'Gasto';
+        showToast(`${label} de ${formatBRL(amount)} guardada.`);
+      }
+
+      saveData();
+      populateYearOptions();
+      resetFormState();
+      renderAll();
+    });
+
+    function editMovement(id) {
+      const item = movements.find(m => m.id === id);
+      if (!item) return;
+
+      document.getElementById('editId').value = item.id;
+      document.getElementById('editingBadge').classList.remove('hidden');
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      document.getElementById('formHeading').textContent = 'Editar Movimiento';
+
+      setFormType(item.type);
+      populateCategoryDropdown(item.type, item.category);
+      document.getElementById('movDate').value = item.date;
+      document.getElementById('movAmount').value = item.amount;
+      document.getElementById('movDesc').value = item.desc;
+
+      document.getElementById('movementForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function deleteMovement(id) {
+      openConfirmModal(
+        'Eliminar registro',
+        '¿Seguro que deseas borrar este movimiento? El saldo y los totales se recalcularán automáticamente.',
+        () => {
+          movements = movements.filter(m => m.id !== id);
+          selectedMovementIds.delete(id);
+          saveData();
+          renderAll();
+          showToast('Registro eliminado.', 'info');
+        }
+      );
+    }
+
+    function toggleMovementSelection(id, checked) {
+      if (checked) {
+        selectedMovementIds.add(id);
+      } else {
+        selectedMovementIds.delete(id);
+      }
+      updateSelectionToolbar();
+    }
+
+    function toggleSelectAllFromHeader(checked) {
+      if (checked) {
+        currentVisibleIds.forEach(id => selectedMovementIds.add(id));
+      } else {
+        currentVisibleIds.forEach(id => selectedMovementIds.delete(id));
+      }
+      renderAll();
+    }
+
+    function toggleSelectAllVisible() {
+      const allSelected = currentVisibleIds.length > 0 && currentVisibleIds.every(id => selectedMovementIds.has(id));
+      toggleSelectAllFromHeader(!allSelected);
+    }
+
+    function updateSelectionToolbar() {
+      const validSelected = Array.from(selectedMovementIds).filter(id => movements.some(m => m.id === id));
+      selectedMovementIds = new Set(validSelected);
+
+      const count = selectedMovementIds.size;
+      const btnDelSel = document.getElementById('btnDeleteSelected');
+      const badge = document.getElementById('selectedCountBadge');
+      const headerChk = document.getElementById('selectAllCheckbox');
+      const btnSelAll = document.getElementById('btnSelectAllVisible');
+
+      if (badge) badge.textContent = count;
+      if (btnDelSel) {
+        if (count > 0) btnDelSel.classList.remove('hidden');
+        else btnDelSel.classList.add('hidden');
+      }
+
+      const allVisibleSelected = currentVisibleIds.length > 0 && currentVisibleIds.every(id => selectedMovementIds.has(id));
+      if (headerChk) {
+        headerChk.checked = allVisibleSelected;
+        headerChk.indeterminate = !allVisibleSelected && currentVisibleIds.some(id => selectedMovementIds.has(id));
+      }
+      if (btnSelAll) {
+        btnSelAll.textContent = allVisibleSelected ? 'Quitar selección' : 'Seleccionar todo';
+      }
+    }
+
+    function deleteSelectedMovements() {
+      const count = selectedMovementIds.size;
+      if (count === 0) return;
+
+      openConfirmModal(
+        `Borrar ${count} registro(s)`,
+        `¿Seguro que deseas eliminar los ${count} movimientos seleccionados? Esta acción no se puede deshacer.`,
+        () => {
+          movements = movements.filter(m => !selectedMovementIds.has(m.id));
+          selectedMovementIds.clear();
+          saveData();
+          renderAll();
+          showToast(`${count} movimiento(s) eliminado(s).`, 'info');
+        }
+      );
+    }
+
+    function deleteAllMovements() {
+      if (movements.length === 0) {
+        showToast('El historial ya está vacío.', 'info');
+        return;
+      }
+
+      openConfirmModal(
+        'Borrar todo el historial',
+        '¿Seguro que deseas borrar TODOS los movimientos para empezar un historial nuevo desde cero?',
+        () => {
+          movements = [];
+          selectedMovementIds.clear();
+          saveData();
+          resetFormState();
+          renderAll();
+          showToast('Historial borrado por completo. Listo para tus nuevos registros.', 'info');
+        }
+      );
+    }
+
+    function confirmResetData() {
+      openConfirmModal(
+        'Restaurar datos de ejemplo',
+        'Esto reemplazará tus movimientos actuales con los ejemplos base de tu rutina 12x36 + Bike. ¿Continuar?',
+        () => {
+          movements = getDefaultMovements();
+          saveData();
+          populateYearOptions();
+          resetFormState();
+          renderAll();
+          showToast('Datos de ejemplo restaurados.');
+        }
+      );
+    }
+
+    // =========================================================================
+    // 7. RENDER KPIs, OVERSPENDING ('LO QUE SALE DE MÁS'), TABLE & CHARTS
+    // =========================================================================
+    function renderAll() {
+      // Filter by selected Day / Month / Year / All
+      const periodFiltered = filterByPeriod(movements);
+
+      // Sort chronologically (ascending) for running balance
+      const sortedAsc = [...periodFiltered].sort((a, b) => a.date.localeCompare(b.date));
+
+      let totalEntradas = 0;
+      let totalSalidas = 0;
+      let runningBalance = 0;
+
+      const withBalance = sortedAsc.map(m => {
+        if (m.type === 'Entrada') {
+          totalEntradas += m.amount;
+          runningBalance += m.amount;
+        } else {
+          totalSalidas += m.amount;
+          runningBalance -= m.amount;
+        }
+        return { ...m, runningBalance };
+      });
+
+      const saldoActual = totalEntradas - totalSalidas;
+      const exceso = totalSalidas > totalEntradas ? totalSalidas - totalEntradas : 0;
+
+      // Update KPI 1 & 2
+      document.getElementById('kpiEntradas').textContent = formatBRL(totalEntradas);
+      document.getElementById('kpiSalidas').textContent = formatBRL(totalSalidas);
+
+      // Update KPI 3: Saldo Disponible OR Lo que sale de más en ROJO
+      const kpiSaldoCard = document.getElementById('kpiSaldoCard');
+      const kpiSaldoTitle = document.getElementById('kpiSaldoTitle');
+      const kpiSaldoEl = document.getElementById('kpiSaldo');
+      const kpiSaldoSub = document.getElementById('kpiSaldoSub');
+      const kpiSaldoIconWrap = document.getElementById('kpiSaldoIconWrap');
+
+      if (exceso > 0) {
+        kpiSaldoCard.classList.add('border-rose-500', 'bg-rose-950/35');
+        kpiSaldoTitle.textContent = '¡Sale de más! (Exceso)';
+        kpiSaldoTitle.className = 'text-xs font-extrabold uppercase tracking-wider text-rose-300';
+        kpiSaldoEl.textContent = `- ${formatBRL(exceso)}`;
+        kpiSaldoEl.className = 'text-2xl sm:text-3xl font-extrabold text-rose-400 tracking-tight';
+        kpiSaldoSub.textContent = 'Gastos mayores a tus entradas';
+        kpiSaldoSub.className = 'text-xs font-semibold text-rose-300 mt-1.5';
+        kpiSaldoIconWrap.className = 'w-7 h-7 rounded-lg bg-rose-500 text-white flex items-center justify-center shrink-0';
+      } else {
+        kpiSaldoCard.classList.remove('border-rose-500', 'bg-rose-950/35');
+        kpiSaldoTitle.textContent = 'Saldo Disponible';
+        kpiSaldoTitle.className = 'text-xs font-semibold uppercase tracking-wider text-slate-400';
+        kpiSaldoEl.textContent = formatBRL(saldoActual);
+        kpiSaldoEl.className = 'text-2xl sm:text-3xl font-extrabold text-white tracking-tight';
+        kpiSaldoSub.textContent = 'Entradas menos Gastos';
+        kpiSaldoSub.className = 'text-xs text-slate-400 mt-1.5';
+        kpiSaldoIconWrap.className = 'w-7 h-7 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0';
+      }
+
+      // Update KPI 4: Estado de Gastos & Progress Bar
+      const kpiExcesoCard = document.getElementById('kpiExcesoCard');
+      const kpiPctEl = document.getElementById('kpiPorcentaje');
+      const progressBar = document.getElementById('kpiProgressBar');
+
+      if (exceso > 0) {
+        kpiExcesoCard.classList.add('border-rose-500', 'bg-rose-950/35');
+        kpiPctEl.textContent = `Exceso: -${formatBRL(exceso)}`;
+        kpiPctEl.className = 'text-xl sm:text-2xl font-extrabold text-rose-400 tracking-tight';
+        progressBar.style.width = '100%';
+        progressBar.className = 'bg-rose-500 h-2 rounded-full transition-all duration-500';
+      } else {
+        kpiExcesoCard.classList.remove('border-rose-500', 'bg-rose-950/35');
+        const pctLibre = totalEntradas > 0 ? Math.max(0, (saldoActual / totalEntradas) * 100) : 0;
+        kpiPctEl.textContent = `${pctLibre.toFixed(0)}% Libre`;
+        kpiPctEl.className = 'text-2xl sm:text-3xl font-extrabold text-emerald-400 tracking-tight';
+        progressBar.style.width = `${Math.min(100, pctLibre)}%`;
+        progressBar.className = `h-2 rounded-full transition-all duration-500 ${
+          pctLibre >= 35 ? 'bg-emerald-500' : 'bg-amber-400'
+        }`;
+      }
+
+      // Toggle Red Overspending Alert Banner ('Lo que sale de más')
+      const banner = document.getElementById('overspendingBanner');
+      if (exceso > 0) {
+        banner.classList.remove('hidden');
+        document.getElementById('overspendingText').textContent =
+          `En este período entraron ${formatBRL(totalEntradas)} pero gastaste ${formatBRL(totalSalidas)}.`;
+        document.getElementById('overspendingAmount').textContent = `- ${formatBRL(exceso)}`;
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      renderIncomeBreakdown(sortedAsc, totalEntradas);
+      renderTable([...withBalance].reverse());
+      renderCharts(sortedAsc, totalEntradas, totalSalidas, exceso);
+      renderGoals();
+    }
+
+    function renderIncomeBreakdown(sortedAsc, totalEntradas) {
+      const container = document.getElementById('incomeBreakdownGrid');
+      const items = [
+        { label: '+ Salario CLT', type: 'Entrada', key: 'Salario CLT', color: 'text-emerald-400' },
+        { label: '+ Bono 12x36', type: 'Entrada', key: 'Bono Semanal 12x36', color: 'text-teal-400' },
+        { label: '+ iFood Bike', type: 'Entrada', key: 'iFood Entregas Bike', color: 'text-rose-400' },
+        { label: '+ Uber Bike', type: 'Entrada', key: 'Uber Entregas Bike', color: 'text-sky-400' },
+        { label: '- Gastos Ruta/Bike', type: 'Salida', key: 'Comida/Hidratación en Ruta', keys: ['Comida/Hidratación en Ruta', 'Mantenimiento Bike'], color: 'text-rose-400' },
+        { label: '- Gastos Fijos/Otros', type: 'Salida', key: 'Vivienda / Alquiler', excludeKeys: ['Comida/Hidratación en Ruta', 'Mantenimiento Bike'], color: 'text-rose-400' }
+      ];
+
+      container.innerHTML = items.map(src => {
+        let sum = 0;
+        if (src.keys) {
+          sum = sortedAsc
+            .filter(m => m.type === src.type && src.keys.includes(m.category))
+            .reduce((acc, cur) => acc + cur.amount, 0);
+        } else if (src.excludeKeys) {
+          sum = sortedAsc
+            .filter(m => m.type === src.type && !src.excludeKeys.includes(m.category))
+            .reduce((acc, cur) => acc + cur.amount, 0);
+        } else if (src.key) {
+          sum = sortedAsc
+            .filter(m => m.type === src.type && m.category === src.key)
+            .reduce((acc, cur) => acc + cur.amount, 0);
+        }
+
+        const meta = CATEGORY_META[src.key] || CATEGORY_META['Otros Gastos'];
+        const badge = src.type === 'Entrada' && totalEntradas > 0
+          ? `${((sum / totalEntradas) * 100).toFixed(0)}%`
+          : src.type === 'Salida' ? 'Gasto' : '0%';
+
+        return `
+          <div class="bg-black/25 border border-slate-800 rounded-xl p-3">
+            <div class="flex items-center justify-between gap-1.5 text-[11px] font-semibold text-slate-400">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="w-5 h-5 rounded-full flex items-center justify-center shrink-0" style="background-color: ${meta.bg}; color: ${meta.fg};">
+                  ${meta.svg}
+                </span>
+                <span class="truncate">${src.label}</span>
+              </div>
+              <span class="${src.color} shrink-0">${badge}</span>
+            </div>
+            <div class="text-sm sm:text-base font-extrabold ${src.type === 'Salida' && sum > 0 ? 'text-rose-300' : 'text-white'} mt-1.5">
+              ${src.type === 'Salida' && sum > 0 ? '- ' : ''}${formatBRL(sum)}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTable(itemsDesc) {
+      const tbody = document.getElementById('movementsTableBody');
+      const emptyState = document.getElementById('emptyState');
+
+      const filterType = document.getElementById('filterType').value;
+      const filterCat = document.getElementById('filterCategory').value;
+      const search = document.getElementById('filterSearch').value.toLowerCase().trim();
+
+      const filtered = itemsDesc.filter(item => {
+        if (filterType !== 'ALL' && item.type !== filterType) return false;
+        if (filterCat !== 'ALL' && item.category !== filterCat) return false;
+        if (search && !item.desc.toLowerCase().includes(search) && !item.category.toLowerCase().includes(search)) {
+          return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        currentVisibleIds = [];
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        updateSelectionToolbar();
+        return;
+      }
+
+      currentVisibleIds = filtered.map(item => item.id);
+      emptyState.classList.add('hidden');
+      tbody.innerHTML = filtered.map(item => {
+        const isEntrada = item.type === 'Entrada';
+        const isChecked = selectedMovementIds.has(item.id);
+
+        const [y, m, d] = item.date.split('-');
+        const formattedDate = `${d}/${m}/${y}`;
+        const rowHighlight = isChecked
+          ? 'bg-emerald-500/10'
+          : (!isEntrada && item.runningBalance < 0 ? 'bg-rose-950/25' : '');
+
+        return `
+          <tr class="hover:bg-slate-800/40 transition ${rowHighlight}">
+            <td class="py-3.5 px-4 text-center">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleMovementSelection('${item.id}', this.checked)" class="w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap text-xs font-medium text-slate-300">${formattedDate}</td>
+            <td class="py-3.5 px-4 font-medium text-white">${escapeHtml(item.desc)}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              ${getCategoryLogoBadge(item.category, true)}
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-emerald-400">
+              ${isEntrada ? formatBRL(item.amount) : '—'}
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap text-right font-bold text-rose-400">
+              ${!isEntrada ? formatBRL(item.amount) : '—'}
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap text-right font-extrabold ${item.runningBalance >= 0 ? 'text-slate-200' : 'text-rose-400'}">
+              ${formatBRL(item.runningBalance)}
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap text-center">
+              <div class="inline-flex items-center gap-1.5">
+                <button onclick="editMovement('${item.id}')" title="Editar" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                  </svg>
+                </button>
+                <button onclick="deleteMovement('${item.id}')" title="Eliminar" class="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-900/60 text-slate-300 hover:text-rose-300 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      updateSelectionToolbar();
+    }
+
+    function getActivePeriodLabel() {
+      if (periodMode === 'DAY') {
+        const val = document.getElementById('periodDayInput').value;
+        if (val) {
+          const [y, m, d] = val.split('-');
+          return `Día: ${d}/${m}/${y}`;
+        }
+      }
+      if (periodMode === 'MONTH') {
+        const val = document.getElementById('periodMonthInput').value;
+        if (val) {
+          const [y, m] = val.split('-');
+          return `Mes: ${m}/${y}`;
+        }
+      }
+      if (periodMode === 'YEAR') {
+        const val = document.getElementById('periodYearSelect').value;
+        if (val) return `Año: ${val}`;
+      }
+      return 'Historial Completo (Todos los períodos)';
+    }
+
+    function generatePdfReport() {
+      const periodFiltered = filterByPeriod(movements);
+      const filterType = document.getElementById('filterType').value;
+      const filterCat = document.getElementById('filterCategory').value;
+      const search = document.getElementById('filterSearch').value.toLowerCase().trim();
+
+      const sortedAsc = [...periodFiltered]
+        .filter(item => {
+          if (filterType !== 'ALL' && item.type !== filterType) return false;
+          if (filterCat !== 'ALL' && item.category !== filterCat) return false;
+          if (search && !item.desc.toLowerCase().includes(search) && !item.category.toLowerCase().includes(search)) {
+            return false;
+          }
+          return true;
+        })
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      if (sortedAsc.length === 0) {
+        showToast('No hay movimientos en el período actual para generar el PDF.', 'info');
+        return;
+      }
+
+      let totalIn = 0;
+      let totalOut = 0;
+      let running = 0;
+      const catSummary = {};
+
+      const rowsHtml = sortedAsc.map(m => {
+        if (m.type === 'Entrada') {
+          totalIn += m.amount;
+          running += m.amount;
+        } else {
+          totalOut += m.amount;
+          running -= m.amount;
+        }
+
+        const catKey = `${m.type}::${m.category}`;
+        if (!catSummary[catKey]) {
+          catSummary[catKey] = { type: m.type, category: m.category, count: 0, total: 0 };
+        }
+        catSummary[catKey].count += 1;
+        catSummary[catKey].total += m.amount;
+
+        const [y, mo, d] = m.date.split('-');
+        const meta = CATEGORY_META[m.category] || { bg: '#475569', fg: '#ffffff', svg: '' };
+
+        return `
+          <tr>
+            <td>${d}/${mo}/${y}</td>
+            <td>
+              <span class="cat-pill">
+                <span class="cat-icon" style="background:${meta.bg};color:${meta.fg};">${meta.svg}</span>
+                <span>${escapeHtml(m.category)}</span>
+              </span>
+            </td>
+            <td>${escapeHtml(m.desc)}</td>
+            <td class="num in">${m.type === 'Entrada' ? formatBRL(m.amount) : '—'}</td>
+            <td class="num out">${m.type === 'Salida' ? formatBRL(m.amount) : '—'}</td>
+            <td class="num ${running >= 0 ? '' : 'out'}">${formatBRL(running)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const catCardsHtml = Object.values(catSummary)
+        .sort((a, b) => b.total - a.total)
+        .map(c => {
+          const meta = CATEGORY_META[c.category] || { bg: '#475569', fg: '#ffffff', svg: '' };
+          const isIn = c.type === 'Entrada';
+          return `
+            <div class="cat-card">
+              <div class="cat-card-top">
+                <span class="cat-icon" style="background:${meta.bg};color:${meta.fg};">${meta.svg}</span>
+                <div>
+                  <div class="cat-name">${escapeHtml(c.category)}</div>
+                  <div class="cat-meta">${isIn ? 'Entrada' : 'Gasto'} • ${c.count} mov.</div>
+                </div>
+              </div>
+              <div class="cat-val ${isIn ? 'in' : 'out'}">${isIn ? '+' : '-'} ${formatBRL(c.total)}</div>
+            </div>
+          `;
+        }).join('');
+
+      const saldo = totalIn - totalOut;
+      const nowStr = new Date().toLocaleString('es-ES');
+      const periodLabel = getActivePeriodLabel();
+
+      const printWin = window.open('', '_blank', 'width=980,height=800');
+      if (!printWin) {
+        showToast('Activa las ventanas emergentes para abrir el Relatório PDF.', 'error');
+        return;
+      }
+
+      printWin.document.write(`
+        <!DOCTYPE html>
+        <html lang="es">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Relatório Financiero 12x36 + Bike</title>
+          <style>
+            * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+            body { margin: 0; padding: 24px; color: #0f172a; background: #ffffff; }
+            .toolbar { display: flex; justify-content: space-between; align-items: center; background: #0f172a; color: #fff; padding: 12px 18px; border-radius: 12px; margin-bottom: 20px; }
+            .toolbar button { background: #10b981; color: #06281e; border: 0; padding: 9px 16px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 13px; }
+            .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 18px; }
+            .header h1 { margin: 0; font-size: 21px; color: #0f172a; }
+            .header p { margin: 4px 0 0; font-size: 12px; color: #475569; }
+            .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+            .kpi { border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; background: #f8fafc; }
+            .kpi .lbl { font-size: 11px; text-transform: uppercase; font-weight: 700; color: #64748b; }
+            .kpi .val { font-size: 19px; font-weight: 800; margin-top: 4px; }
+            .in { color: #059669; }
+            .out { color: #dc2626; }
+            h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; color: #334155; margin: 18px 0 10px; }
+            .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+            .cat-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; background: #ffffff; }
+            .cat-card-top { display: flex; align-items: center; gap: 8px; }
+            .cat-icon { width: 24px; height: 24px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .cat-icon svg { width: 13px; height: 13px; }
+            .cat-name { font-size: 12px; font-weight: 700; color: #0f172a; }
+            .cat-meta { font-size: 10px; color: #64748b; }
+            .cat-val { font-size: 12px; font-weight: 800; white-space: nowrap; }
+            table { width: 100%; border-collapse: collapse; font-size: 12px; }
+            th { background: #f1f5f9; color: #334155; text-align: left; padding: 9px 10px; border-bottom: 2px solid #cbd5e1; font-size: 11px; text-transform: uppercase; }
+            td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+            .num { text-align: right; font-weight: 700; white-space: nowrap; }
+            .cat-pill { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+            .footer { margin-top: 20px; text-align: center; font-size: 11px; color: #64748b; }
+            @media print {
+              .toolbar { display: none !important; }
+              body { padding: 0; }
+            }
+          </style>
+        </head>
+        <body>
+          <div class="toolbar">
+            <span>Vista previa lista para <strong>Guardar como PDF</strong> o <strong>Imprimir</strong></span>
+            <button onclick="window.print()">Descargar PDF / Imprimir</button>
+          </div>
+
+          <div class="header">
+            <div>
+              <h1>Relatório Financiero — Control 12x36 + Bike</h1>
+              <p>Período: <strong>${escapeHtml(periodLabel)}</strong> • Total de movimientos: <strong>${sortedAsc.length}</strong></p>
+            </div>
+            <div style="text-align:right;font-size:11px;color:#64748b;">
+              Generado el:<br/><strong>${nowStr}</strong>
+            </div>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi">
+              <div class="lbl">Total Entradas (+)</div>
+              <div class="val in">${formatBRL(totalIn)}</div>
+            </div>
+            <div class="kpi">
+              <div class="lbl">Total Gastos (-)</div>
+              <div class="val out">${formatBRL(totalOut)}</div>
+            </div>
+            <div class="kpi">
+              <div class="lbl">${saldo >= 0 ? 'Saldo Disponible' : 'Exceso / Sale de más'}</div>
+              <div class="val ${saldo >= 0 ? 'in' : 'out'}">${formatBRL(saldo)}</div>
+            </div>
+          </div>
+
+          <h2>Resumen por Categorías (Con Logos)</h2>
+          <div class="cat-grid">
+            ${catCardsHtml}
+          </div>
+
+          <h2>Detalle Completo de Entradas y Gastos</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Categoría</th>
+                <th>Descripción</th>
+                <th style="text-align:right;">Entrada (+)</th>
+                <th style="text-align:right;">Gasto (-)</th>
+                <th style="text-align:right;">Saldo</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+
+          <div class="footer">
+            Control Financiero Personal 12x36 + Bike • Relatório generado automáticamente
+          </div>
+
+          <script>
+            window.onload = function() {
+              setTimeout(function() { window.print(); }, 350);
+            };
+          <\/script>
+        </body>
+        </html>
+      `);
+      printWin.document.close();
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // =========================================================================
+    // 8. CHARTS (Chart.js)
+    // =========================================================================
+    function renderCharts(sortedAsc, totalEntradas, totalSalidas, exceso) {
+      const incomeByCat = {};
+      sortedAsc.filter(m => m.type === 'Entrada').forEach(m => {
+        incomeByCat[m.category] = (incomeByCat[m.category] || 0) + m.amount;
+      });
+
+      const labels = Object.keys(incomeByCat);
+      const dataValues = Object.values(incomeByCat);
+      const palette = ['#10b981', '#14b8a6', '#38bdf8', '#a855f7', '#f59e0b', '#ec4899'];
+
+      const ctx1 = document.getElementById('incomeSourcesChart').getContext('2d');
+      if (incomeChartInstance) incomeChartInstance.destroy();
+
+      incomeChartInstance = new Chart(ctx1, {
+        type: 'doughnut',
+        data: {
+          labels: labels.length ? labels : ['Sin entradas'],
+          datasets: [{
+            data: dataValues.length ? dataValues : [1],
+            backgroundColor: labels.length ? palette : ['#334155'],
+            borderColor: '#0f172a',
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: '#cbd5e1',
+                boxWidth: 10,
+                padding: 10,
+                font: { size: 11, family: 'Inter' }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${ctx.label}: ${formatBRL(ctx.parsed)}`
+              }
+            }
+          }
+        }
+      });
+
+      const ctx2 = document.getElementById('balanceBarChart').getContext('2d');
+      if (balanceChartInstance) balanceChartInstance.destroy();
+
+      const barLabels = exceso > 0
+        ? ['Entradas (+)', 'Gastos (-)', 'Sale de más']
+        : ['Entradas (+)', 'Gastos (-)', 'Saldo Libre'];
+
+      const barData = exceso > 0
+        ? [totalEntradas, totalSalidas, exceso]
+        : [totalEntradas, totalSalidas, Math.max(0, totalEntradas - totalSalidas)];
+
+      const barColors = exceso > 0
+        ? ['#10b981', '#f43f5e', '#dc2626']
+        : ['#10b981', '#f43f5e', '#38bdf8'];
+
+      balanceChartInstance = new Chart(ctx2, {
+        type: 'bar',
+        data: {
+          labels: barLabels,
+          datasets: [{
+            data: barData,
+            backgroundColor: barColors,
+            borderRadius: 8,
+            barThickness: 34
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${formatBRL(ctx.parsed.y)}`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: '#cbd5e1', font: { size: 11, family: 'Inter' } }
+            },
+            y: {
+              grid: { color: '#1e293b' },
+              ticks: {
+                color: '#94a3b8',
+                font: { size: 10, family: 'Inter' },
+                callback: (val) => 'R$ ' + val
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 9. SIMULATOR 12x36 + BIKE LOGIC
+    // =========================================================================
+    function updateSimulator() {
+      const salary = parseFloat(document.getElementById('simSalary').value) || 0;
+      const w3 = parseInt(document.getElementById('simWeeks3').value) || 0;
+      const w4 = parseInt(document.getElementById('simWeeks4').value) || 0;
+
+      const ifoodDays = parseInt(document.getElementById('simIfoodDays').value) || 0;
+      const ifoodAvg = parseFloat(document.getElementById('simIfoodAvg').value) || 0;
+      const uberDays = parseInt(document.getElementById('simUberDays').value) || 0;
+      const uberAvg = parseFloat(document.getElementById('simUberAvg').value) || 0;
+
+      const w3Total = w3 * 36;
+      const w4Total = w4 * 48;
+      const subtotalClt = salary + w3Total + w4Total;
+
+      const ifoodTotal = ifoodDays * ifoodAvg;
+      const uberTotal = uberDays * uberAvg;
+      const subtotalBike = ifoodTotal + uberTotal;
+
+      const grandTotal = subtotalClt + subtotalBike;
+
+      document.getElementById('simSalaryLabel').textContent = formatBRL(salary);
+      document.getElementById('simWeeks3Val').textContent = w3;
+      document.getElementById('simWeeks3Total').textContent = formatBRL(w3Total);
+      document.getElementById('simWeeks4Val').textContent = w4;
+      document.getElementById('simWeeks4Total').textContent = formatBRL(w4Total);
+
+      document.getElementById('simSubtotalClt').textContent = formatBRL(subtotalClt);
+      document.getElementById('simIfoodTotal').textContent = formatBRL(ifoodTotal);
+      document.getElementById('simUberTotal').textContent = formatBRL(uberTotal);
+      document.getElementById('simSubtotalBike').textContent = formatBRL(subtotalBike);
+
+      document.getElementById('simTotalMonthly').textContent = formatBRL(grandTotal);
+
+      const cltPct = grandTotal > 0 ? Math.round((subtotalClt / grandTotal) * 100) : 0;
+      const bikePct = grandTotal > 0 ? 100 - cltPct : 0;
+      document.getElementById('simCltShare').textContent = `${cltPct}%`;
+      document.getElementById('simBikeShare').textContent = `${bikePct}%`;
+    }
+
+    // =========================================================================
+    // 10. CAJITA DE METAS (SAVINGS GOALS PIGGY BANK)
+    // =========================================================================
+    const GOALS_STORAGE_KEY = 'finanzas_goals_12x36_v1';
+    let goals = [];
+
+    function getDefaultGoals() {
+      return [
+        {
+          id: 'goal_1',
+          title: 'Reserva / Fondo de Emergencia',
+          target: 1000,
+          saved: 250
+        },
+        {
+          id: 'goal_2',
+          title: 'Mantenimiento / Mejora Bike',
+          target: 450,
+          saved: 120
+        }
+      ];
+    }
+
+    function loadGoals() {
+      try {
+        const raw = localStorage.getItem(GOALS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            goals = parsed;
+            return;
+          }
+        }
+      } catch (e) {}
+      goals = getDefaultGoals();
+      saveGoals();
+    }
+
+    function saveGoals() {
+      try {
+        localStorage.setItem(GOALS_STORAGE_KEY, JSON.stringify(goals));
+      } catch (e) {}
+    }
+
+    function getNetSurplusFromMovements() {
+      let totalIn = 0;
+      let totalOut = 0;
+      movements.forEach(m => {
+        if (m.type === 'Entrada') totalIn += m.amount;
+        else totalOut += m.amount;
+      });
+      return Math.max(0, totalIn - totalOut);
+    }
+
+    document.getElementById('goalForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const title = document.getElementById('goalTitle').value.trim();
+      const target = parseFloat(document.getElementById('goalTarget').value);
+      const initial = parseFloat(document.getElementById('goalInitial').value) || 0;
+
+      if (!title || isNaN(target) || target <= 0) {
+        showToast('Escribe un nombre y un valor de meta válido.', 'error');
+        return;
+      }
+
+      goals.push({
+        id: 'goal_' + Date.now(),
+        title,
+        target,
+        saved: Math.max(0, initial)
+      });
+
+      saveGoals();
+      document.getElementById('goalTitle').value = '';
+      document.getElementById('goalTarget').value = '';
+      document.getElementById('goalInitial').value = '0';
+      renderGoals();
+      showToast(`Cajita "${title}" creada con éxito.`);
+    });
+
+    function addMoneyToGoal(id, amountToAdd) {
+      const goal = goals.find(g => g.id === id);
+      if (!goal) return;
+
+      const netSurplus = getNetSurplusFromMovements();
+      const totalSavedInGoals = goals.reduce((acc, g) => acc + g.saved, 0);
+      const freeSurplus = Math.max(0, netSurplus - totalSavedInGoals);
+
+      const amount = amountToAdd === 'ALL_SURPLUS' ? freeSurplus : parseFloat(amountToAdd);
+      if (isNaN(amount) || amount <= 0) {
+        showToast('No hay dinero sobrante disponible para agregar.', 'info');
+        return;
+      }
+
+      goal.saved += amount;
+      saveGoals();
+      renderGoals();
+      showToast(`Guardaste ${formatBRL(amount)} en "${goal.title}".`);
+    }
+
+    function withdrawMoneyFromGoal(id, amountToSub) {
+      const goal = goals.find(g => g.id === id);
+      if (!goal || goal.saved <= 0) return;
+      const sub = Math.min(goal.saved, parseFloat(amountToSub));
+      goal.saved -= sub;
+      saveGoals();
+      renderGoals();
+      showToast(`Retiraste ${formatBRL(sub)} de "${goal.title}".`, 'info');
+    }
+
+    function deleteGoal(id) {
+      openConfirmModal(
+        'Eliminar Cajita de Meta',
+        '¿Seguro que quieres borrar esta meta? El dinero guardado volverá a quedar libre en tu saldo.',
+        () => {
+          goals = goals.filter(g => g.id !== id);
+          saveGoals();
+          renderGoals();
+          showToast('Cajita eliminada.', 'info');
+        }
+      );
+    }
+
+    function renderGoals() {
+      const grid = document.getElementById('goalsGrid');
+      if (!grid) return;
+
+      const netSurplus = getNetSurplusFromMovements();
+      const totalSaved = goals.reduce((acc, g) => acc + g.saved, 0);
+      const totalRemaining = goals.reduce((acc, g) => acc + Math.max(0, g.target - g.saved), 0);
+      const freeSurplus = Math.max(0, netSurplus - totalSaved);
+
+      document.getElementById('goalsAvailableSurplus').textContent = formatBRL(freeSurplus);
+      document.getElementById('goalsTotalSaved').textContent = formatBRL(totalSaved);
+      document.getElementById('goalsTotalRemaining').textContent = formatBRL(totalRemaining);
+
+      if (goals.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-slate-400">Aún no tienes cajitas de metas. Crea una a la izquierda.</div>`;
+        return;
+      }
+
+      grid.innerHTML = goals.map(g => {
+        const missing = Math.max(0, g.target - g.saved);
+        const pct = Math.min(100, (g.saved / g.target) * 100);
+        const isCompleted = missing === 0;
+        const estBikeShifts = Math.ceil(missing / 80); // ~R$ 80 average combined bike folga
+
+        return `
+          <div class="bg-black/30 border ${isCompleted ? 'border-emerald-500/60' : 'border-slate-800'} rounded-2xl p-4 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider ${isCompleted ? 'text-emerald-400' : 'theme-accent-text'}">
+                    ${isCompleted ? '¡Meta Completada!' : `${pct.toFixed(0)}% Completado`}
+                  </span>
+                  <h4 class="text-base font-extrabold text-white mt-0.5">${escapeHtml(g.title)}</h4>
+                </div>
+                <button onclick="deleteGoal('${g.id}')" title="Eliminar meta" class="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-900/60 text-slate-400 hover:text-rose-300 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="w-full bg-slate-800 rounded-full h-2.5 mt-3 overflow-hidden">
+                <div class="${isCompleted ? 'bg-emerald-500' : 'theme-accent-bg'} h-2.5 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+
+              <!-- Guardado vs Falta -->
+              <div class="grid grid-cols-2 gap-2 mt-3 text-xs">
+                <div class="p-2.5 rounded-xl theme-card border">
+                  <div class="text-[10px] text-slate-400">Guardado / Meta</div>
+                  <div class="font-extrabold text-white mt-0.5">${formatBRL(g.saved)} <span class="text-slate-500 font-normal">/ ${formatBRL(g.target)}</span></div>
+                </div>
+                <div class="p-2.5 rounded-xl theme-card border">
+                  <div class="text-[10px] text-slate-400">Valor que falta</div>
+                  <div class="font-extrabold ${isCompleted ? 'text-emerald-400' : 'text-amber-400'} mt-0.5">
+                    ${isCompleted ? 'R$ 0,00' : formatBRL(missing)}
+                  </div>
+                </div>
+              </div>
+
+              ${!isCompleted ? `
+                <p class="text-[11px] text-slate-400 mt-2">
+                  Equivale aprox. a <strong class="text-slate-200">${estBikeShifts} día(s)</strong> de folga en bici (a R$ 80/día).
+                </p>
+              ` : ''}
+            </div>
+
+            <!-- Quick Deposit / Withdraw Buttons -->
+            <div class="pt-2 border-t border-slate-800/80 space-y-2">
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="addMoneyToGoal('${g.id}', 20)" class="flex-1 py-1.5 px-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-[11px] font-bold text-emerald-300 transition">
+                  + R$ 20
+                </button>
+                <button type="button" onclick="addMoneyToGoal('${g.id}', 50)" class="flex-1 py-1.5 px-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-[11px] font-bold text-emerald-300 transition">
+                  + R$ 50
+                </button>
+                <button type="button" onclick="addMoneyToGoal('${g.id}', 'ALL_SURPLUS')" class="flex-1 py-1.5 px-2 rounded-lg theme-accent-bg text-[11px] font-extrabold transition">
+                  + Guardar Sobra
+                </button>
+              </div>
+              ${g.saved > 0 ? `
+                <button type="button" onclick="withdrawMoneyFromGoal('${g.id}', 20)" class="w-full py-1 rounded-lg bg-slate-800/70 hover:bg-slate-800 text-[10px] font-semibold text-slate-400 hover:text-slate-200 transition">
+                  - Retirar R$ 20 de esta cajita
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 11. CALENDARIO 12x36 (2026 - 2027) — ANCHORED AT 21/11/2026 = FOLGA
+    // =========================================================================
+    const CAL_STORAGE_KEY = 'finanzas_calendar_12x36_2026_2027_v1';
+    let selectedCalYear = 2026;
+    let calCustomData = {}; // { "YYYY-MM-DD": { shift?: 'TRABAJO'|'FOLGA', ifood?: boolean, uber?: boolean } }
+    let activeCalDateStr = null;
+    let modalDraft = { shift: 'FOLGA', ifood: false, uber: false };
+
+    const MONTH_NAMES_ES_PT = [
+      'Enero / Janeiro',
+      'Febrero / Fevereiro',
+      'Marzo / Março',
+      'Abril / Abril',
+      'Mayo / Maio',
+      'Junio / Junho',
+      'Julio / Julho',
+      'Agosto / Agosto',
+      'Septiembre / Setembro',
+      'Octubre / Outubro',
+      'Noviembre / Novembro',
+      'Diciembre / Dezembro'
+    ];
+
+    function loadCalendarData() {
+      try {
+        const raw = localStorage.getItem(CAL_STORAGE_KEY);
+        if (raw) {
+          calCustomData = JSON.parse(raw) || {};
+        }
+      } catch (e) {
+        calCustomData = {};
+      }
+    }
+
+    function saveCalendarData() {
+      try {
+        localStorage.setItem(CAL_STORAGE_KEY, JSON.stringify(calCustomData));
+      } catch (e) {}
+    }
+
+    // Anchor: 2026-11-21 is FOLGA (diffDays = 0 -> even -> FOLGA, odd -> TRABAJO)
+    function getAuto12x36Shift(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const targetUtc = Date.UTC(y, m - 1, d);
+      const anchorUtc = Date.UTC(2026, 10, 21); // Month is 0-indexed: 10 = November
+      const diffDays = Math.round((targetUtc - anchorUtc) / 86400000);
+      return Math.abs(diffDays) % 2 === 0 ? 'FOLGA' : 'TRABAJO';
+    }
+
+    function getDayState(dateStr) {
+      const autoShift = getAuto12x36Shift(dateStr);
+      const custom = calCustomData[dateStr] || {};
+      return {
+        shift: custom.shift || autoShift,
+        ifood: Boolean(custom.ifood),
+        uber: Boolean(custom.uber)
+      };
+    }
+
+    function setCalendarYear(year) {
+      selectedCalYear = year;
+      [2026, 2027].forEach(y => {
+        const btn = document.getElementById(`calYearBtn-${y}`);
+        if (y === year) {
+          btn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold theme-accent-bg transition';
+        } else {
+          btn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition';
+        }
+      });
+      renderCalendar();
+    }
+
+    function openCalDayModal(dateStr) {
+      activeCalDateStr = dateStr;
+      const state = getDayState(dateStr);
+      modalDraft = { ...state };
+
+      const [y, m, d] = dateStr.split('-');
+      document.getElementById('calModalDateTitle').textContent = `${d}/${m}/${y}`;
+      document.getElementById('calModalDateSub').textContent =
+        dateStr === '2026-11-21'
+          ? 'Hoy (21/11/2026) • Día base de Folga configurado'
+          : 'Configura tu turno y apps trabajadas en este día';
+
+      refreshCalModalUI();
+      const modal = document.getElementById('calDayModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCalDayModal() {
+      const modal = document.getElementById('calDayModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      activeCalDateStr = null;
+    }
+
+    function setModalShift(shift) {
+      modalDraft.shift = shift;
+      refreshCalModalUI();
+    }
+
+    function toggleModalApp(appKey) {
+      modalDraft[appKey] = !modalDraft[appKey];
+      refreshCalModalUI();
+    }
+
+    function refreshCalModalUI() {
+      const btnT = document.getElementById('calBtnTrabajo');
+      const btnF = document.getElementById('calBtnFolga');
+      const btnI = document.getElementById('calBtnIfood');
+      const btnU = document.getElementById('calBtnUber');
+
+      btnT.className = modalDraft.shift === 'TRABAJO'
+        ? 'p-3 rounded-xl border-2 border-blue-400 bg-blue-600/30 text-left transition flex items-center gap-2.5'
+        : 'p-3 rounded-xl border-2 border-slate-800 bg-black/25 opacity-60 hover:opacity-100 text-left transition flex items-center gap-2.5';
+
+      btnF.className = modalDraft.shift === 'FOLGA'
+        ? 'p-3 rounded-xl border-2 border-orange-400 bg-orange-500/30 text-left transition flex items-center gap-2.5'
+        : 'p-3 rounded-xl border-2 border-slate-800 bg-black/25 opacity-60 hover:opacity-100 text-left transition flex items-center gap-2.5';
+
+      btnI.className = modalDraft.ifood
+        ? 'p-3 rounded-xl border-2 border-red-400 bg-red-600/30 text-left transition flex items-center gap-2.5'
+        : 'p-3 rounded-xl border-2 border-slate-800 bg-black/25 opacity-70 hover:opacity-100 text-left transition flex items-center gap-2.5';
+      document.getElementById('calIfoodStatus').textContent = modalDraft.ifood ? 'Activado (Rojo)' : 'No marcado';
+      document.getElementById('calIfoodStatus').className = modalDraft.ifood ? 'text-[10px] font-bold text-red-300' : 'text-[10px] text-slate-400';
+
+      btnU.className = modalDraft.uber
+        ? 'p-3 rounded-xl border-2 border-white bg-neutral-900 text-left transition flex items-center gap-2.5'
+        : 'p-3 rounded-xl border-2 border-slate-800 bg-black/25 opacity-70 hover:opacity-100 text-left transition flex items-center gap-2.5';
+      document.getElementById('calUberStatus').textContent = modalDraft.uber ? 'Activado (Negro)' : 'No marcado';
+      document.getElementById('calUberStatus').className = modalDraft.uber ? 'text-[10px] font-bold text-slate-200' : 'text-[10px] text-slate-400';
+    }
+
+    function resetModalDayToAuto() {
+      if (!activeCalDateStr) return;
+      modalDraft.shift = getAuto12x36Shift(activeCalDateStr);
+      modalDraft.ifood = false;
+      modalDraft.uber = false;
+      refreshCalModalUI();
+    }
+
+    function saveCalDayModal() {
+      if (!activeCalDateStr) return;
+      const autoShift = getAuto12x36Shift(activeCalDateStr);
+      if (modalDraft.shift === autoShift && !modalDraft.ifood && !modalDraft.uber) {
+        delete calCustomData[activeCalDateStr];
+      } else {
+        calCustomData[activeCalDateStr] = { ...modalDraft };
+      }
+      saveCalendarData();
+      closeCalDayModal();
+      renderCalendar();
+      showToast('Día actualizado en tu calendario 12x36.');
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById('calendarMonthsGrid');
+      const yearStatsEl = document.getElementById('calendarYearStats');
+      if (!grid) return;
+
+      let yearTrabajo = 0;
+      let yearFolga = 0;
+      let yearIfood = 0;
+      let yearUber = 0;
+
+      const monthsHtml = MONTH_NAMES_ES_PT.map((monthTitle, monthIdx) => {
+        const daysInMonth = new Date(selectedCalYear, monthIdx + 1, 0).getDate();
+        const firstDayWeekday = new Date(selectedCalYear, monthIdx, 1).getDay(); // 0 = Sun
+
+        let mTrabajo = 0;
+        let mFolga = 0;
+        let mIfood = 0;
+        let mUber = 0;
+
+        let cellsHtml = '';
+        for (let blank = 0; blank < firstDayWeekday; blank++) {
+          cellsHtml += `<div class="h-10 rounded-lg bg-black/15"></div>`;
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const mm = String(monthIdx + 1).padStart(2, '0');
+          const dd = String(day).padStart(2, '0');
+          const dateStr = `${selectedCalYear}-${mm}-${dd}`;
+          const state = getDayState(dateStr);
+
+          if (state.shift === 'TRABAJO') { mTrabajo++; yearTrabajo++; }
+          else { mFolga++; yearFolga++; }
+          if (state.ifood) { mIfood++; yearIfood++; }
+          if (state.uber) { mUber++; yearUber++; }
+
+          const isAnchorToday = dateStr === '2026-11-21';
+          const baseBg = state.shift === 'TRABAJO'
+            ? 'bg-blue-600 hover:bg-blue-500 text-white border-blue-400/50'
+            : 'bg-orange-500 hover:bg-orange-400 text-white border-orange-300/60';
+
+          const ringClass = isAnchorToday ? 'ring-2 ring-white ring-offset-1 ring-offset-slate-900' : '';
+
+          cellsHtml += `
+            <button type="button" onclick="openCalDayModal('${dateStr}')" title="${dd}/${mm}/${selectedCalYear} - ${state.shift}"
+              class="h-10 rounded-lg border ${baseBg} ${ringClass} flex flex-col items-center justify-center relative transition shadow-xs">
+              <span class="text-xs font-extrabold leading-none">${day}</span>
+              ${(state.ifood || state.uber) ? `
+                <div class="flex items-center gap-1 mt-1">
+                  ${state.ifood ? '<span class="w-2 h-2 rounded-full bg-red-600 ring-1 ring-white"></span>' : ''}
+                  ${state.uber ? '<span class="w-2 h-2 rounded-full bg-neutral-950 ring-1 ring-white"></span>' : ''}
+                </div>
+              ` : ''}
+            </button>
+          `;
+        }
+
+        const estBonoClt = mTrabajo * 12; // R$ 36 / 3 days = R$ 12/day; R$ 48 / 4 days = R$ 12/day
+
+        return `
+          <div class="theme-card border rounded-2xl p-4 shadow-lg flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-800">
+                <h3 class="text-sm font-extrabold text-white">${monthTitle} ${selectedCalYear}</h3>
+                <span class="text-[11px] font-bold text-blue-300 bg-blue-500/15 px-2 py-0.5 rounded-full border border-blue-500/30">
+                  Bono ~${formatBRL(estBonoClt)}
+                </span>
+              </div>
+
+              <!-- Weekday Headers -->
+              <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400 mb-1.5">
+                <div>Do</div><div>Lu</div><div>Ma</div><div>Mi</div><div>Ju</div><div>Vi</div><div>Sá</div>
+              </div>
+
+              <!-- Days Grid -->
+              <div class="grid grid-cols-7 gap-1">
+                ${cellsHtml}
+              </div>
+            </div>
+
+            <!-- Month Footer Summary -->
+            <div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-300">
+              <span><strong class="text-blue-400">${mTrabajo}</strong> Trab. • <strong class="text-orange-400">${mFolga}</strong> Folga</span>
+              <span>
+                ${mIfood > 0 ? `<strong class="text-red-400">${mIfood}</strong> iFood ` : ''}
+                ${mUber > 0 ? `<strong class="text-slate-200">${mUber}</strong> Uber` : ''}
+                ${mIfood === 0 && mUber === 0 ? '<span class="text-slate-500">Sin apps</span>' : ''}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.innerHTML = monthsHtml;
+
+      yearStatsEl.innerHTML = `
+        <span class="px-2.5 py-1 rounded-lg bg-blue-500/15 border border-blue-500/30 text-blue-200 font-bold">Trabajo ${selectedCalYear}: ${yearTrabajo} días</span>
+        <span class="px-2.5 py-1 rounded-lg bg-orange-500/15 border border-orange-500/30 text-orange-200 font-bold">Folga ${selectedCalYear}: ${yearFolga} días</span>
+        <span class="px-2.5 py-1 rounded-lg bg-red-500/15 border border-red-500/30 text-red-200 font-bold">iFood: ${yearIfood}</span>
+        <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-600 text-slate-200 font-bold">Uber: ${yearUber}</span>
+      `;
+    }
+
+    // =========================================================================
+    // BOOTSTRAP APP
+    // =========================================================================
+    function initAutoHideHeader() {
+      const header = document.getElementById('mainHeader');
+      if (!header) return;
+      let lastScrollY = window.scrollY || 0;
+      let ticking = false;
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            const currentScrollY = window.scrollY || 0;
+            const delta = currentScrollY - lastScrollY;
+
+            // Show header at top or when scrolling up noticeably
+            if (currentScrollY <= 30 || delta < -6) {
+              header.classList.remove('header-hidden');
+            } else if (currentScrollY > 90 && delta > 6) {
+              // Hide header smoothly when scrolling down past top area
+              header.classList.add('header-hidden');
+            }
+
+            lastScrollY = currentScrollY;
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initAutoHideHeader();
+      loadSavedTheme();
+      loadData();
+      loadGoals();
+      loadCalendarData();
+      initPeriodControls();
+      setTodayDate();
+      setFormType('Entrada');
+      populateFilterCategoryDropdown();
+      renderAll();
+      updateSimulator();
+      renderGoals();
+      renderCalendar();
+    });
+  </script>
+</body>
+</html>
